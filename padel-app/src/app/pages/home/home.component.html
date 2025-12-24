@@ -1,0 +1,148 @@
+<div class="flex-1 overflow-y-auto pb-24 bg-slate-50">
+  <!-- Header -->
+  <header class="pt-6 px-5 pb-4 bg-white sticky top-0 z-20 border-b border-slate-100/50 backdrop-blur-md bg-white/80">
+    <div class="flex justify-between items-center mb-1">
+      <div>
+        <p class="text-xs text-slate-500 font-medium mb-0.5">{{ getGreeting() }} 👋</p>
+        <h1 class="text-xl font-bold tracking-tight text-slate-900">Accueil</h1>
+      </div>
+      <button class="w-10 h-10 rounded-full bg-slate-50 border border-slate-100 flex items-center justify-center text-slate-600 hover:text-slate-900 relative">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path>
+        </svg>
+        <span class="absolute top-2.5 right-3 w-2 h-2 bg-red-500 rounded-full border border-white"></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="p-5 space-y-8">
+    <!-- Upcoming Match Card -->
+    <section>
+      <div class="flex justify-between items-end mb-3 px-1">
+        <h2 class="text-sm font-semibold text-slate-900">Prochain match</h2>
+        <a routerLink="/matches" class="text-xs font-medium text-slate-400 hover:text-slate-600">Voir tout</a>
+      </div>
+
+      @if (loading()) {
+        <div class="bg-slate-900 rounded-2xl p-5 flex items-center justify-center h-40">
+          <svg class="animate-spin h-8 w-8 text-white" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+          </svg>
+        </div>
+      } @else if (nextMatch()) {
+        <div (click)="openMatchDetail()" class="cursor-pointer bg-slate-900 rounded-2xl p-5 text-white shadow-xl shadow-slate-900/10 relative overflow-hidden group hover:scale-[1.02] transition-transform">
+          <div class="absolute top-0 right-0 w-32 h-32 bg-slate-800 rounded-full blur-3xl -mr-16 -mt-16 opacity-50"></div>
+
+          <div class="relative z-10">
+            <div class="flex justify-between items-start mb-6">
+              <div class="bg-white/10 backdrop-blur-sm px-3 py-1 rounded-full border border-white/10">
+                <span class="text-xs font-medium text-slate-200">{{ formatDate(nextMatch()!.playedAt) }}</span>
+              </div>
+              <svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+              </svg>
+            </div>
+
+            <div class="flex items-center gap-4 mb-6">
+              <div class="flex -space-x-3">
+                @for (player of nextMatch()!.players?.slice(0, 2); track player.id) {
+                  <div class="w-10 h-10 rounded-full border-2 border-slate-900 bg-slate-700 flex items-center justify-center text-sm font-medium text-white">
+                    {{ player.user?.firstName?.charAt(0) }}{{ player.user?.lastName?.charAt(0) }}
+                  </div>
+                }
+                <div class="w-10 h-10 rounded-full border-2 border-slate-900 bg-slate-800 flex items-center justify-center text-xs font-medium text-slate-300">VS</div>
+                @for (player of nextMatch()!.players?.slice(2, 4); track player.id) {
+                  <div class="w-10 h-10 rounded-full border-2 border-slate-900 bg-slate-700 flex items-center justify-center text-sm font-medium text-white">
+                    {{ player.user?.firstName?.charAt(0) }}{{ player.user?.lastName?.charAt(0) }}
+                  </div>
+                }
+                @if ((nextMatch()!.players?.length || 0) < 4) {
+                  <div class="w-10 h-10 rounded-full border-2 border-dashed border-slate-700 bg-slate-800/50 flex items-center justify-center text-slate-500">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                    </svg>
+                  </div>
+                }
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="font-semibold text-lg leading-tight">{{ nextMatch()!.party?.location || 'Lieu a confirmer' }}</h3>
+                <p class="text-xs text-slate-400 mt-1">Terrain • {{ getLevelLabel(nextMatch()!.party?.requiredLevel || 3) }}</p>
+              </div>
+              <button class="w-10 h-10 rounded-full bg-white text-slate-900 flex items-center justify-center hover:bg-slate-100 transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      } @else {
+        <div class="bg-slate-900 rounded-2xl p-5 text-white shadow-xl shadow-slate-900/10 relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-32 h-32 bg-slate-800 rounded-full blur-3xl -mr-16 -mt-16 opacity-50"></div>
+          <div class="relative z-10 text-center py-4">
+            <p class="text-slate-400 mb-4">Pas de match prevu</p>
+            <a routerLink="/explore" class="inline-block bg-white text-slate-900 px-6 py-2 rounded-full font-semibold text-sm hover:bg-slate-100 transition-colors">
+              Trouver une partie
+            </a>
+          </div>
+        </div>
+      }
+    </section>
+
+    <!-- Clubs Section -->
+    <section>
+      <h2 class="text-sm font-semibold text-slate-900 mb-3 px-1">Clubs a proximite</h2>
+      <div class="flex gap-4 overflow-x-auto no-scrollbar -mx-5 px-5 pb-2">
+        <div class="min-w-[240px] bg-white rounded-xl p-3 border border-slate-100 shadow-sm hover:shadow-md transition-all">
+          <div class="h-28 rounded-lg bg-slate-200 overflow-hidden mb-3 relative">
+            <div class="w-full h-full bg-gradient-to-br from-slate-300 to-slate-400"></div>
+            <div class="absolute top-2 right-2 bg-white/90 backdrop-blur px-2 py-0.5 rounded text-[10px] font-bold text-slate-800">4.8 ★</div>
+          </div>
+          <h3 class="text-sm font-semibold text-slate-900">4Padel Valenciennes</h3>
+          <p class="text-xs text-slate-500 mt-1 flex items-center gap-1">
+            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+            </svg>
+            12km • 6 terrains
+          </p>
+        </div>
+        <div class="min-w-[240px] bg-white rounded-xl p-3 border border-slate-100 shadow-sm hover:shadow-md transition-all">
+          <div class="h-28 rounded-lg bg-slate-200 overflow-hidden mb-3 relative">
+            <div class="w-full h-full bg-gradient-to-br from-slate-300 to-slate-400"></div>
+            <div class="absolute top-2 right-2 bg-white/90 backdrop-blur px-2 py-0.5 rounded text-[10px] font-bold text-slate-800">4.5 ★</div>
+          </div>
+          <h3 class="text-sm font-semibold text-slate-900">Padel Attitude</h3>
+          <p class="text-xs text-slate-500 mt-1 flex items-center gap-1">
+            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+            </svg>
+            5km • 9 terrains
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Stats -->
+    <section>
+      <h2 class="text-sm font-semibold text-slate-900 mb-3 px-1">Vos statistiques</h2>
+      <div class="grid grid-cols-3 gap-3">
+        <div class="p-3 bg-white rounded-xl border border-slate-100 flex flex-col items-center shadow-sm">
+          <span class="text-[10px] text-slate-400 font-medium uppercase tracking-wide">Matchs</span>
+          <span class="text-lg font-bold text-slate-900 mt-0.5">{{ authService.currentUser()?.totalMatches || 0 }}</span>
+        </div>
+        <div class="p-3 bg-white rounded-xl border border-slate-100 flex flex-col items-center shadow-sm">
+          <span class="text-[10px] text-slate-400 font-medium uppercase tracking-wide">Victoires</span>
+          <span class="text-lg font-bold text-slate-900 mt-0.5">{{ getWinRate() }}%</span>
+        </div>
+        <div class="p-3 bg-white rounded-xl border border-slate-100 flex flex-col items-center shadow-sm">
+          <span class="text-[10px] text-slate-400 font-medium uppercase tracking-wide">Niveau</span>
+          <span class="text-lg font-bold text-slate-900 mt-0.5">{{ authService.currentUser()?.calculatedLevel?.toFixed(1) || authService.currentUser()?.declaredLevel || '-' }}</span>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>

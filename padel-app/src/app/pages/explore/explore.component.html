@@ -1,0 +1,172 @@
+<div class="flex-1 overflow-y-auto pb-24 bg-white">
+  <!-- Header -->
+  <div class="sticky top-0 bg-white z-20 px-5 pt-6 pb-2">
+    <h1 class="text-xl font-bold tracking-tight text-slate-900 mb-4">Explorer</h1>
+    <div class="relative">
+      <svg class="absolute left-3 top-3 w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+      </svg>
+      <input
+        type="text"
+        [(ngModel)]="searchQuery"
+        placeholder="Club, ville ou joueur..."
+        class="w-full bg-slate-50 text-slate-900 text-sm rounded-xl py-2.5 pl-10 pr-4 border border-slate-200 focus:outline-none focus:border-slate-400 focus:ring-0 placeholder:text-slate-400 transition-all"
+      />
+    </div>
+    <div class="flex gap-2 mt-3 overflow-x-auto no-scrollbar pb-2">
+      <button
+        (click)="activeFilter = 'all'; loadParties()"
+        class="px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-colors"
+        [class]="activeFilter === 'all' ? 'bg-slate-900 text-white' : 'bg-slate-50 text-slate-600 border border-slate-200 hover:bg-slate-100'"
+      >
+        Tout
+      </button>
+      <button
+        (click)="activeFilter = 'open'; loadParties()"
+        class="px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-colors"
+        [class]="activeFilter === 'open' ? 'bg-slate-900 text-white' : 'bg-slate-50 text-slate-600 border border-slate-200 hover:bg-slate-100'"
+      >
+        Parties ouvertes
+      </button>
+      <button
+        (click)="showFilters = !showFilters"
+        class="px-3.5 py-1.5 rounded-full bg-slate-50 text-slate-600 border border-slate-200 text-xs font-medium whitespace-nowrap hover:bg-slate-100 flex items-center gap-1"
+      >
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path>
+        </svg>
+        Filtres
+      </button>
+    </div>
+  </div>
+
+  <!-- Filters Panel -->
+  @if (showFilters) {
+    <div class="px-5 py-4 bg-slate-50 border-b border-slate-100 space-y-4">
+      <div>
+        <label class="block text-xs font-semibold text-slate-900 uppercase tracking-wide mb-2">
+          Distance max: {{ maxDistance }} km
+        </label>
+        <input
+          type="range"
+          [(ngModel)]="maxDistance"
+          min="1"
+          max="50"
+          class="w-full accent-slate-900"
+        />
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-900 uppercase tracking-wide mb-2">Niveau min</label>
+          <select [(ngModel)]="minLevel" class="w-full bg-white px-3 py-2 rounded-lg border border-slate-200 text-sm">
+            <option [value]="1">1 - Debutant</option>
+            <option [value]="2">2 - Intermediaire</option>
+            <option [value]="3">3 - Confirme</option>
+            <option [value]="4">4 - Avance</option>
+            <option [value]="5">5 - Expert</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-900 uppercase tracking-wide mb-2">Niveau max</label>
+          <select [(ngModel)]="maxLevel" class="w-full bg-white px-3 py-2 rounded-lg border border-slate-200 text-sm">
+            <option [value]="1">1 - Debutant</option>
+            <option [value]="2">2 - Intermediaire</option>
+            <option [value]="3">3 - Confirme</option>
+            <option [value]="4">4 - Avance</option>
+            <option [value]="5">5 - Expert</option>
+          </select>
+        </div>
+      </div>
+      <button
+        (click)="loadParties(); showFilters = false"
+        class="w-full bg-slate-900 text-white py-2.5 rounded-xl text-sm font-semibold"
+      >
+        Appliquer
+      </button>
+    </div>
+  }
+
+  <!-- Content -->
+  <div class="px-5 mt-2 space-y-4">
+    <p class="text-xs font-semibold text-slate-400 uppercase tracking-wide pt-2">Matchs disponibles</p>
+
+    @if (loading()) {
+      <div class="flex items-center justify-center py-12">
+        <svg class="animate-spin h-8 w-8 text-slate-400" fill="none" viewBox="0 0 24 24">
+          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+        </svg>
+      </div>
+    } @else if (error()) {
+      <div class="bg-red-50 text-red-600 p-4 rounded-xl text-center text-sm">
+        {{ error() }}
+        <button (click)="loadParties()" class="block w-full mt-2 underline">Reessayer</button>
+      </div>
+    } @else {
+      @for (party of filteredParties(); track party.id) {
+        <div class="flex flex-col bg-white border border-slate-100 rounded-xl p-4 shadow-sm hover:border-slate-300 transition-colors">
+          <div class="flex justify-between items-start mb-3">
+            <div class="flex gap-3">
+              <div class="w-10 h-10 rounded-lg flex items-center justify-center"
+                [class]="getDateIconStyle(party.dateTime)">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-sm font-semibold text-slate-900">{{ formatDateShort(party.dateTime) }}</h3>
+                <p class="text-xs text-slate-500">{{ formatTime(party.dateTime) }} • {{ party.location }}</p>
+              </div>
+            </div>
+            <span class="px-2 py-1 rounded text-[10px] font-bold uppercase tracking-wide"
+              [class]="getPlacesStyle(party)">
+              {{ getPlacesLeft(party) }} place{{ getPlacesLeft(party) > 1 ? 's' : '' }}
+            </span>
+          </div>
+          <div class="flex items-center justify-between border-t border-slate-50 pt-3">
+            <div class="flex items-center gap-2">
+              <div class="flex -space-x-2">
+                @for (player of party.players?.slice(0, 3); track player.id) {
+                  <div class="w-6 h-6 rounded-full border-2 border-white bg-slate-200 flex items-center justify-center text-[10px] font-bold text-slate-600">
+                    {{ player.user?.firstName?.charAt(0) }}
+                  </div>
+                }
+              </div>
+              <span class="text-xs text-slate-500 font-medium">Niveau {{ party.requiredLevel }}-{{ party.requiredLevel + 1 }}</span>
+            </div>
+            @if (party.status === 'open' && !isUserInParty(party)) {
+              <button
+                (click)="joinParty(party.id)"
+                [disabled]="joining() === party.id"
+                class="text-xs font-semibold bg-slate-900 text-white px-3 py-1.5 rounded-lg hover:bg-slate-800 disabled:opacity-50 transition-colors"
+              >
+                @if (joining() === party.id) {
+                  <svg class="animate-spin h-4 w-4" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+                  </svg>
+                } @else {
+                  Rejoindre
+                }
+              </button>
+            } @else if (isUserInParty(party)) {
+              <span class="text-xs font-semibold text-slate-400">Inscrit</span>
+            } @else {
+              <span class="text-xs font-semibold text-slate-400">Complet</span>
+            }
+          </div>
+        </div>
+      } @empty {
+        <div class="text-center py-12">
+          <div class="w-16 h-16 bg-slate-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg class="w-8 h-8 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+          </div>
+          <p class="text-slate-500 font-medium">Aucune partie trouvee</p>
+          <p class="text-sm text-slate-400 mt-1">Essayez d'elargir vos filtres</p>
+        </div>
+      }
+    }
+  </div>
+</div>

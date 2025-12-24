@@ -1,0 +1,156 @@
+<div class="min-h-screen bg-slate-900 flex items-center justify-center p-4">
+  <div class="bg-white rounded-3xl shadow-2xl w-full max-w-md p-8 max-h-[90vh] overflow-y-auto">
+    <div class="text-center mb-6">
+      <h1 class="text-2xl font-bold text-slate-900 tracking-tight">Creer un compte</h1>
+      <p class="text-slate-500 mt-2 text-sm">Rejoignez la communaute PadelMatch</p>
+    </div>
+
+    @if (error()) {
+      <div class="bg-red-50 text-red-600 p-3 rounded-xl mb-4 text-sm">
+        {{ error() }}
+      </div>
+    }
+
+    <form (ngSubmit)="onSubmit()" class="space-y-4">
+      <div class="grid grid-cols-2 gap-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-900 uppercase tracking-wide mb-2">Prenom</label>
+          <input
+            type="text"
+            [(ngModel)]="firstName"
+            name="firstName"
+            class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:outline-none focus:ring-1 focus:ring-slate-900 text-slate-900 placeholder:text-slate-400 transition"
+            placeholder="Jean"
+          />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-900 uppercase tracking-wide mb-2">Nom</label>
+          <input
+            type="text"
+            [(ngModel)]="lastName"
+            name="lastName"
+            class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:outline-none focus:ring-1 focus:ring-slate-900 text-slate-900 placeholder:text-slate-400 transition"
+            placeholder="Dupont"
+          />
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-xs font-semibold text-slate-900 uppercase tracking-wide mb-2">Email</label>
+        <input
+          type="email"
+          [(ngModel)]="email"
+          name="email"
+          class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:outline-none focus:ring-1 focus:ring-slate-900 text-slate-900 placeholder:text-slate-400 transition"
+          placeholder="votre@email.com"
+        />
+      </div>
+
+      <div>
+        <label class="block text-xs font-semibold text-slate-900 uppercase tracking-wide mb-2">Ville</label>
+        <input
+          type="text"
+          [(ngModel)]="city"
+          name="city"
+          class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:outline-none focus:ring-1 focus:ring-slate-900 text-slate-900 placeholder:text-slate-400 transition"
+          placeholder="Lille"
+        />
+      </div>
+
+      <div>
+        <label class="block text-xs font-semibold text-slate-900 uppercase tracking-wide mb-2">Niveau declare</label>
+        <div class="relative">
+          <select
+            [(ngModel)]="declaredLevel"
+            name="declaredLevel"
+            class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:outline-none focus:ring-1 focus:ring-slate-900 text-slate-900 appearance-none transition"
+          >
+            @for (level of levels; track level.value) {
+              <option [value]="level.value">{{ level.label }}</option>
+            }
+          </select>
+          <svg class="absolute right-4 top-3.5 w-4 h-4 text-slate-400 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+          </svg>
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-xs font-semibold text-slate-900 uppercase tracking-wide mb-2">Position GPS</label>
+        <button
+          type="button"
+          (click)="getLocation()"
+          [disabled]="locationLoading()"
+          class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-left flex items-center justify-between hover:bg-slate-100 transition focus:outline-none focus:ring-1 focus:ring-slate-900"
+        >
+          @if (latitude && longitude) {
+            <span class="text-emerald-600 font-medium flex items-center">
+              <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+              </svg>
+              Position enregistree
+            </span>
+          } @else {
+            <span class="text-slate-400">Obtenir ma position</span>
+          }
+          @if (locationLoading()) {
+            <svg class="animate-spin h-4 w-4 text-slate-600" fill="none" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+            </svg>
+          } @else {
+            <svg class="h-4 w-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+            </svg>
+          }
+        </button>
+      </div>
+
+      <div>
+        <label class="block text-xs font-semibold text-slate-900 uppercase tracking-wide mb-2">Mot de passe</label>
+        <input
+          type="password"
+          [(ngModel)]="password"
+          name="password"
+          class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:outline-none focus:ring-1 focus:ring-slate-900 text-slate-900 placeholder:text-slate-400 transition"
+          placeholder="********"
+        />
+      </div>
+
+      <div>
+        <label class="block text-xs font-semibold text-slate-900 uppercase tracking-wide mb-2">Confirmer</label>
+        <input
+          type="password"
+          [(ngModel)]="confirmPassword"
+          name="confirmPassword"
+          class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:outline-none focus:ring-1 focus:ring-slate-900 text-slate-900 placeholder:text-slate-400 transition"
+          placeholder="********"
+        />
+      </div>
+
+      <button
+        type="submit"
+        [disabled]="loading()"
+        class="w-full bg-slate-900 text-white py-3.5 rounded-xl font-bold shadow-lg shadow-slate-900/20 hover:bg-slate-800 transition disabled:opacity-50 disabled:cursor-not-allowed"
+      >
+        @if (loading()) {
+          <span class="flex items-center justify-center">
+            <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" fill="none" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+            </svg>
+            Inscription...
+          </span>
+        } @else {
+          S'inscrire
+        }
+      </button>
+    </form>
+
+    <p class="text-center mt-6 text-slate-500 text-sm">
+      Deja un compte ?
+      <a routerLink="/login" class="text-slate-900 font-semibold hover:underline">Se connecter</a>
+    </p>
+  </div>
+</div>

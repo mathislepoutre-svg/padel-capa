@@ -1,0 +1,38 @@
+# Dependencies
+node_modules/
+.npm
+
+# Build outputs
+dist/
+www/
+build/
+
+# iOS
+padel-app/ios/App/Pods/
+padel-app/ios/App/App/public/
+*.xcworkspace
+!*.xcworkspace/contents.xcworkspacedata
+*.xcuserdata
+
+# Android
+padel-app/android/app/build/
+padel-app/android/.gradle/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+
+# Environment
+.env
+.env.local
+
+# Logs
+*.log
+npm-debug.log*
+
+# Cache
+.angular/
+.cache/

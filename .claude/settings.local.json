@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ng new:*)",
+      "Bash(npm install:*)",
+      "Bash(npx @angular/cli new:*)",
+      "Bash(npx cap init:*)",
+      "Bash(cat:*)",
+      "Bash(npx ng build)",
+      "Bash(npx cap:*)",
+      "Bash(pod install)",
+      "Bash(brew install:*)",
+      "Bash(gem install:*)",
+      "Bash(find:*)",
+      "Bash(npm run build:*)",
+      "Bash(git init:*)",
+      "Bash(git add:*)"
+    ]
+  }
+}
