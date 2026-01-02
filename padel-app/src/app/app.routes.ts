@@ -4,8 +4,7 @@ import { authGuard, guestGuard } from './guards/auth.guard';
 export const routes: Routes = [
   {
     path: '',
-    redirectTo: 'home',
-    pathMatch: 'full'
+    loadComponent: () => import('./pages/landing/landing.component').then(m => m.LandingComponent)
   },
   {
     path: 'login',
@@ -31,6 +30,14 @@ export const routes: Routes = [
         loadComponent: () => import('./pages/explore/explore.component').then(m => m.ExploreComponent)
       },
       {
+        path: 'party/:id',
+        loadComponent: () => import('./pages/party-details/party-details.component').then(m => m.PartyDetailsComponent)
+      },
+      {
+        path: 'club/:id',
+        loadComponent: () => import('./pages/club-details/club-details').then(m => m.ClubDetails)
+      },
+      {
         path: 'create',
         loadComponent: () => import('./pages/create/create.component').then(m => m.CreateComponent)
       },
@@ -41,6 +48,10 @@ export const routes: Routes = [
       {
         path: 'profile',
         loadComponent: () => import('./pages/profile/profile.component').then(m => m.ProfileComponent)
+      },
+      {
+        path: 'friends',
+        loadComponent: () => import('./pages/friends/friends.component').then(m => m.FriendsComponent)
       }
     ]
   },

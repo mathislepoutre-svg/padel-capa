@@ -1,0 +1,500 @@
+<div class="min-h-screen pb-20">
+  <!-- Header -->
+  <div class="glass-card sticky top-0 z-10 border-b border-[#ffffff10]">
+    <div class="px-4 py-3 flex items-center justify-between">
+      <button (click)="goBack()" class="p-2 -ml-2 text-white hover:bg-[#ffffff10] rounded-xl transition-colors">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+        </svg>
+      </button>
+      <h1 class="text-lg font-black text-white">Détails de la partie</h1>
+      <div class="w-10"></div>
+    </div>
+  </div>
+
+  @if (loading()) {
+    <div class="flex justify-center items-center h-64">
+      <div class="animate-spin rounded-full h-12 w-12 border-4 border-[#00d4ff] border-t-transparent"></div>
+    </div>
+  }
+
+  @if (error()) {
+    <div class="p-4">
+      <div class="glass-card border border-red-500/30 rounded-2xl p-4">
+        <p class="text-red-400">{{ error() }}</p>
+      </div>
+    </div>
+  }
+
+  @if (party() && !loading()) {
+    <!-- Party Info -->
+    <div class="glass-card border-b border-[#ffffff10] p-5 mx-4 my-4 rounded-2xl">
+      <h2 class="text-xl font-black text-white mb-3">{{ party()!.location }}</h2>
+      <div class="flex items-center gap-2 text-sm text-gray-300 mb-3">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+        </svg>
+        <span>{{ formatDate(party()!.dateTime) }}</span>
+      </div>
+      <div class="flex items-center gap-2 text-sm text-gray-300 mb-4">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+        </svg>
+        <span>{{ formatTime(party()!.dateTime) }}</span>
+      </div>
+      <div class="flex items-center gap-2 flex-wrap">
+        <span class="px-4 py-1.5 bg-gradient-to-br from-[#00d4ff] to-[#0099cc] text-black rounded-full text-sm font-bold">
+          Niveau {{ party()!.requiredLevel }}
+        </span>
+        <span class="px-4 py-1.5 bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 rounded-full text-sm font-bold">
+          {{ getPlacesLeft() }} place(s) disponible(s)
+        </span>
+      </div>
+      @if (party()!.notes) {
+        <p class="mt-4 text-sm text-gray-300 bg-[#1a2332] rounded-xl p-3">{{ party()!.notes }}</p>
+      }
+    </div>
+
+    <!-- Pending Requests (Creator Only) -->
+    @if (isCreator() && requests().length > 0) {
+      <div class="px-4 mb-4">
+        <h3 class="text-lg font-black text-white mb-4 flex items-center gap-2">
+          <svg class="w-5 h-5 text-[#ffd700]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+          </svg>
+          Demandes en attente ({{ requests().length }})
+        </h3>
+
+        <div class="space-y-3">
+          @for (request of requests(); track request.id) {
+            <div class="glass-card rounded-2xl p-4 border border-[#ffd700]/20">
+              <div class="flex items-center gap-3 mb-3">
+                @if (request.user.profilePicture) {
+                  <img [src]="request.user.profilePicture" alt="Photo de profil" class="w-12 h-12 rounded-full object-cover border-2 border-[#ffd700]/30">
+                } @else {
+                  <div class="w-12 h-12 rounded-full bg-gradient-to-br from-[#ffd700] to-[#cc9900] flex items-center justify-center">
+                    <span class="text-black font-bold">
+                      {{ request.user.firstName.charAt(0) }}{{ request.user.lastName.charAt(0) }}
+                    </span>
+                  </div>
+                }
+                <div class="flex-1">
+                  <h4 class="font-bold text-white">
+                    {{ request.user.firstName }} {{ request.user.lastName }}
+                  </h4>
+                  <div class="flex items-center gap-2 mt-0.5">
+                    <span class="text-xs font-bold text-[#00d4ff]">
+                      Niveau {{ request.user.calculatedLevel || request.user.declaredLevel }}
+                    </span>
+                    <span class="text-xs text-gray-400">
+                      · {{ request.user.totalMatches }} matchs
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              @if (request.message) {
+                <p class="text-sm text-gray-300 mb-3 px-3 py-2 bg-[#1a2332] rounded-xl">
+                  "{{ request.message }}"
+                </p>
+              }
+
+              <div class="flex gap-2">
+                <button
+                  (click)="acceptRequest(request.id)"
+                  [disabled]="processingRequestId() === request.id"
+                  class="flex-1 bg-emerald-500 text-white rounded-xl py-2.5 px-4 font-bold hover:bg-emerald-600 disabled:opacity-50 disabled:cursor-not-allowed transition-colors">
+                  @if (processingRequestId() === request.id) {
+                    <span class="flex items-center justify-center">
+                      <svg class="animate-spin h-4 w-4 mr-2" fill="none" viewBox="0 0 24 24">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+                      </svg>
+                      Acceptation...
+                    </span>
+                  } @else {
+                    Accepter
+                  }
+                </button>
+                <button
+                  (click)="rejectRequest(request.id)"
+                  [disabled]="processingRequestId() === request.id"
+                  class="flex-1 bg-[#1a2332] border border-[#ffffff10] text-white rounded-xl py-2.5 px-4 font-bold hover:bg-[#ffffff10] disabled:opacity-50 disabled:cursor-not-allowed transition-colors">
+                  @if (processingRequestId() === request.id) {
+                    <span>Refus...</span>
+                  } @else {
+                    Refuser
+                  }
+                </button>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    }
+
+    <!-- Players List -->
+    <div class="px-4 mb-4">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-black text-white">
+          Joueurs inscrits ({{ party()!.players?.length || 0 }}/{{ party()!.maxPlayers }})
+        </h3>
+        @if (isCreator() && getPlacesLeft() > 0) {
+          <button
+            (click)="openAddPlayerModal()"
+            class="px-3 py-2 bg-gradient-to-br from-[#00d4ff] to-[#0099cc] text-black rounded-xl text-sm font-bold hover:shadow-[0_0_20px_rgba(0,212,255,0.4)] transition-all flex items-center gap-1">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+            </svg>
+            Ajouter
+          </button>
+        }
+      </div>
+
+      <div class="space-y-3">
+        <!-- Creator -->
+        @if (party()!.creator; as creator) {
+          <div (click)="openUserProfile(creator)" class="glass-card rounded-2xl p-4 border-2 border-[#00d4ff]/30 cursor-pointer hover:border-[#00d4ff] transition-all">
+            <div class="flex items-center gap-3">
+              @if (creator.profilePicture) {
+                <img [src]="creator.profilePicture" alt="Photo de profil" class="w-14 h-14 rounded-full object-cover border-2 border-[#00d4ff]/30">
+              } @else {
+                <div class="w-14 h-14 rounded-full bg-gradient-to-br from-[#00d4ff] to-[#0099cc] flex items-center justify-center">
+                  <span class="text-black font-black text-xl">
+                    {{ creator.firstName.charAt(0) }}{{ creator.lastName.charAt(0) }}
+                  </span>
+                </div>
+              }
+              <div class="flex-1">
+                <div class="flex items-center gap-2">
+                  <h4 class="font-bold text-white">
+                    {{ creator.firstName }} {{ creator.lastName }}
+                  </h4>
+                  <span class="px-2 py-0.5 bg-gradient-to-br from-[#00d4ff] to-[#0099cc] text-black rounded text-xs font-bold">
+                    Créateur
+                  </span>
+                </div>
+                <div class="flex items-center gap-2 mt-1">
+                  <span class="text-sm font-bold text-[#00d4ff]">
+                    Niveau {{ creator.calculatedLevel || creator.declaredLevel }}
+                  </span>
+                  <span [class]="getLevelReliabilityColor(creator.levelReliability) + ' px-2 py-0.5 rounded text-xs font-medium'">
+                    {{ getLevelReliabilityLabel(creator.levelReliability) }}
+                  </span>
+                </div>
+                <p class="text-xs text-gray-400 mt-1">
+                  {{ creator.totalMatches }} matchs joués
+                </p>
+              </div>
+              <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+              </svg>
+            </div>
+          </div>
+        }
+
+        <!-- Other Players -->
+        @for (player of party()!.players; track player.userId) {
+          @if (player.userId !== party()!.creatorId && player.user) {
+            <div class="glass-card rounded-2xl p-4 border border-[#ffffff10] hover:border-[#00d4ff30] transition-all relative">
+              <div (click)="openUserProfile(player.user)" class="flex items-center gap-3 cursor-pointer">
+                @if (player.user.profilePicture) {
+                  <img [src]="player.user.profilePicture" alt="Photo de profil" class="w-14 h-14 rounded-full object-cover">
+                } @else {
+                  <div class="w-14 h-14 rounded-full bg-gradient-to-br from-[#00d4ff] to-[#0099cc] flex items-center justify-center">
+                    <span class="text-black font-black text-xl">
+                      {{ player.user.firstName.charAt(0) }}{{ player.user.lastName.charAt(0) }}
+                    </span>
+                  </div>
+                }
+                <div class="flex-1">
+                  <h4 class="font-bold text-white">
+                    {{ player.user.firstName }} {{ player.user.lastName }}
+                  </h4>
+                  <div class="flex items-center gap-2 mt-1">
+                    <span class="text-sm font-bold text-[#00d4ff]">
+                      Niveau {{ player.user.calculatedLevel || player.user.declaredLevel }}
+                    </span>
+                    <span [class]="getLevelReliabilityColor(player.user.levelReliability) + ' px-2 py-0.5 rounded text-xs font-medium'">
+                      {{ getLevelReliabilityLabel(player.user.levelReliability) }}
+                    </span>
+                  </div>
+                  <p class="text-xs text-gray-400 mt-1">
+                    {{ player.user.totalMatches }} matchs joués
+                  </p>
+                </div>
+                <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                </svg>
+              </div>
+              @if (isCreator()) {
+                <button
+                  (click)="removePlayer(player.userId)"
+                  [disabled]="removingPlayerId() === player.userId"
+                  class="absolute top-2 right-2 p-1.5 bg-red-500/20 border border-red-500/30 text-red-400 rounded-xl hover:bg-red-500/30 disabled:opacity-50 disabled:cursor-not-allowed transition-colors z-10">
+                  @if (removingPlayerId() === player.userId) {
+                    <svg class="animate-spin h-4 w-4" fill="none" viewBox="0 0 24 24">
+                      <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                      <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+                    </svg>
+                  } @else {
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                  }
+                </button>
+              }
+            </div>
+          }
+        }
+
+        <!-- Empty Slots -->
+        @for (i of Array.from({length: getPlacesLeft()}); track i; let idx = $index) {
+          <div class="glass-card rounded-2xl p-4 border-2 border-dashed border-[#ffffff10]">
+            <div class="flex items-center gap-3">
+              <div class="w-14 h-14 rounded-full bg-[#1a2332] border border-[#ffffff10] flex items-center justify-center">
+                <svg class="w-8 h-8 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                </svg>
+              </div>
+              <div class="flex-1">
+                <h4 class="font-medium text-gray-400">Place disponible</h4>
+                <p class="text-sm text-gray-500">En attente d'un joueur...</p>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+
+    <!-- Action Button -->
+    <div class="fixed bottom-0 left-0 right-0 glass-card border-t border-[#ffffff10] p-4 safe-area-bottom">
+      @if (!isUserInParty() && getPlacesLeft() > 0) {
+        <button
+          (click)="joinParty()"
+          [disabled]="joining()"
+          class="w-full bg-gradient-to-br from-[#00d4ff] to-[#0099cc] text-black rounded-2xl py-4 font-black hover:shadow-[0_0_30px_rgba(0,212,255,0.5)] disabled:opacity-50 disabled:cursor-not-allowed transition-all">
+          @if (joining()) {
+            <span>Envoi de la demande...</span>
+          } @else {
+            <span>Demander à rejoindre</span>
+          }
+        </button>
+      } @else if (isUserInParty() && !isCreator()) {
+        <button
+          (click)="leaveParty()"
+          class="w-full bg-red-500 text-white rounded-2xl py-4 font-black hover:bg-red-600 transition-colors">
+          Quitter cette partie
+        </button>
+      } @else if (getPlacesLeft() === 0) {
+        <div class="text-center py-2">
+          <p class="text-gray-400 font-bold">Partie complète</p>
+        </div>
+      }
+    </div>
+  }
+
+  <!-- Profile Modal -->
+  @if (showProfileModal() && selectedUser()) {
+    <div class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4" (click)="closeProfileModal()">
+      <div class="glass-card rounded-3xl max-w-md w-full max-h-[80vh] overflow-y-auto border border-[#ffffff10]" (click)="$event.stopPropagation()">
+        <!-- Modal Header -->
+        <div class="sticky top-0 glass-card border-b border-[#ffffff10] p-4 flex items-center justify-between rounded-t-3xl">
+          <h3 class="text-lg font-black text-white">Profil du joueur</h3>
+          <button (click)="closeProfileModal()" class="p-2 hover:bg-[#ffffff10] rounded-xl transition-colors">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Profile Content -->
+        <div class="p-6">
+          <!-- Photo & Name -->
+          <div class="text-center mb-6">
+            @if (selectedUser()!.profilePicture) {
+              <img [src]="selectedUser()!.profilePicture" alt="Photo de profil" class="w-32 h-32 rounded-full object-cover mx-auto mb-4 border-4 border-[#00d4ff]/30 shadow-[0_0_30px_rgba(0,212,255,0.3)]">
+            } @else {
+              <div class="w-32 h-32 rounded-full bg-gradient-to-br from-[#00d4ff] to-[#0099cc] flex items-center justify-center mx-auto mb-4 shadow-[0_0_30px_rgba(0,212,255,0.3)]">
+                <span class="text-black font-black text-4xl">
+                  {{ selectedUser()!.firstName.charAt(0) }}{{ selectedUser()!.lastName.charAt(0) }}
+                </span>
+              </div>
+            }
+            <h2 class="text-2xl font-black text-white">
+              {{ selectedUser()!.firstName }} {{ selectedUser()!.lastName }}
+            </h2>
+            @if (selectedUser()!.city) {
+              <p class="text-gray-400 mt-1">📍 {{ selectedUser()!.city }}</p>
+            }
+          </div>
+
+          <!-- Bio -->
+          @if (selectedUser()!.bio) {
+            <div class="mb-6">
+              <h4 class="text-sm font-bold text-gray-400 uppercase mb-2">À propos</h4>
+              <p class="text-white">{{ selectedUser()!.bio }}</p>
+            </div>
+          }
+
+          <!-- Level -->
+          <div class="mb-6">
+            <h4 class="text-sm font-bold text-gray-400 uppercase mb-3">Niveau</h4>
+            <div class="glass-card rounded-2xl p-4 border border-[#00d4ff]/20">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-sm text-gray-300">Niveau calculé</span>
+                <span class="text-2xl font-black text-[#00d4ff]">
+                  {{ selectedUser()!.calculatedLevel || selectedUser()!.declaredLevel }}
+                </span>
+              </div>
+              <span [class]="getLevelReliabilityColor(selectedUser()!.levelReliability) + ' px-3 py-1 rounded-full text-sm font-medium inline-block'">
+                {{ getLevelReliabilityLabel(selectedUser()!.levelReliability) }}
+              </span>
+            </div>
+          </div>
+
+          <!-- Stats -->
+          <div>
+            <h4 class="text-sm font-bold text-gray-400 uppercase mb-3">Statistiques</h4>
+            <div class="grid grid-cols-3 gap-3">
+              <div class="glass-card rounded-2xl p-3 text-center border border-[#ffffff10]">
+                <p class="text-2xl font-black text-white">{{ selectedUser()!.totalMatches }}</p>
+                <p class="text-xs text-gray-400 mt-1">Matchs</p>
+              </div>
+              <div class="glass-card rounded-2xl p-3 text-center border border-emerald-500/20 bg-emerald-500/10">
+                <p class="text-2xl font-black text-emerald-400">{{ selectedUser()!.wins }}</p>
+                <p class="text-xs text-emerald-400 mt-1">Victoires</p>
+              </div>
+              <div class="glass-card rounded-2xl p-3 text-center border border-red-500/20 bg-red-500/10">
+                <p class="text-2xl font-black text-red-400">{{ selectedUser()!.losses }}</p>
+                <p class="text-xs text-red-400 mt-1">Défaites</p>
+              </div>
+            </div>
+            @if (selectedUser()!.fairPlayScore) {
+              <div class="mt-3 glass-card rounded-2xl p-3 text-center border border-[#ffd700]/20 bg-[#ffd700]/10">
+                <p class="text-sm text-gray-300">Fair-play</p>
+                <p class="text-xl font-black text-[#ffd700]">{{ selectedUser()!.fairPlayScore }}/5</p>
+              </div>
+            }
+          </div>
+
+          <!-- Follow Button -->
+          @if (selectedUser()!.id !== authService.currentUser()?.id) {
+            <div class="mt-6">
+              <button
+                (click)="toggleFollow(selectedUser()!)"
+                [disabled]="followLoading() === selectedUser()!.id"
+                class="w-full py-3 rounded-2xl font-black transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                [class]="isFollowingUser(selectedUser()!.id) ? 'glass-card border border-[#ffffff10] text-white hover:bg-[#ffffff10]' : 'bg-gradient-to-br from-[#00d4ff] to-[#0099cc] text-black hover:shadow-[0_0_30px_rgba(0,212,255,0.5)]'">
+                @if (followLoading() === selectedUser()!.id) {
+                  <span class="flex items-center justify-center gap-2">
+                    <svg class="animate-spin h-4 w-4" fill="none" viewBox="0 0 24 24">
+                      <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                      <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+                    </svg>
+                    Chargement...
+                  </span>
+                } @else if (isFollowingUser(selectedUser()!.id)) {
+                  <span>Abonné</span>
+                } @else {
+                  <span>Suivre</span>
+                }
+              </button>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  }
+
+  <!-- Add Player Modal -->
+  @if (showAddPlayerModal()) {
+    <div class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4" (click)="closeAddPlayerModal()">
+      <div class="glass-card rounded-3xl max-w-md w-full max-h-[80vh] overflow-y-auto border border-[#ffffff10]" (click)="$event.stopPropagation()">
+        <!-- Modal Header -->
+        <div class="sticky top-0 glass-card border-b border-[#ffffff10] p-4 flex items-center justify-between rounded-t-3xl">
+          <h3 class="text-lg font-black text-white">Ajouter un joueur</h3>
+          <button (click)="closeAddPlayerModal()" class="p-2 hover:bg-[#ffffff10] rounded-xl transition-colors">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Search -->
+        <div class="p-4">
+          <div class="relative">
+            <svg class="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+            </svg>
+            <input
+              type="text"
+              [(ngModel)]="searchQuery"
+              (input)="searchPlayers()"
+              placeholder="Rechercher un joueur..."
+              class="w-full pl-10 pr-4 py-3 bg-[#1a2332] border border-[#ffffff10] text-white placeholder-gray-400 rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#00d4ff] focus:border-transparent"
+              autofocus>
+          </div>
+
+          <!-- Search Results -->
+          <div class="mt-4 space-y-2">
+            @if (searching()) {
+              <div class="flex justify-center py-4">
+                <div class="animate-spin rounded-full h-8 w-8 border-4 border-[#00d4ff] border-t-transparent"></div>
+              </div>
+            } @else if (searchResults().length > 0) {
+              @for (user of searchResults(); track user.id) {
+                <button
+                  (click)="addPlayer(user)"
+                  [disabled]="addingPlayer()"
+                  class="w-full text-left glass-card hover:border-[#00d4ff30] rounded-2xl p-3 border border-[#ffffff10] transition-all disabled:opacity-50 disabled:cursor-not-allowed">
+                  <div class="flex items-center gap-3">
+                    @if (user.profilePicture) {
+                      <img [src]="user.profilePicture" alt="Photo" class="w-12 h-12 rounded-full object-cover">
+                    } @else {
+                      <div class="w-12 h-12 rounded-full bg-gradient-to-br from-[#00d4ff] to-[#0099cc] flex items-center justify-center">
+                        <span class="text-black font-bold">
+                          {{ user.firstName.charAt(0) }}{{ user.lastName.charAt(0) }}
+                        </span>
+                      </div>
+                    }
+                    <div class="flex-1">
+                      <h4 class="font-bold text-white">
+                        {{ user.firstName }} {{ user.lastName }}
+                      </h4>
+                      <div class="flex items-center gap-2 mt-0.5">
+                        <span class="text-xs font-bold text-[#00d4ff]">
+                          Niveau {{ user.calculatedLevel || user.declaredLevel }}
+                        </span>
+                        <span class="text-xs text-gray-400">
+                          · {{ user.totalMatches }} matchs
+                        </span>
+                      </div>
+                    </div>
+                    <svg class="w-5 h-5 text-[#00d4ff]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                    </svg>
+                  </div>
+                </button>
+              }
+            } @else if (searchQuery.length >= 2) {
+              <div class="text-center py-8 text-gray-400">
+                <svg class="w-12 h-12 mx-auto mb-2 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                </svg>
+                <p>Aucun joueur trouvé</p>
+              </div>
+            } @else {
+              <div class="text-center py-8 text-gray-400">
+                <svg class="w-12 h-12 mx-auto mb-2 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                </svg>
+                <p>Tapez au moins 2 caractères pour rechercher</p>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+</div>

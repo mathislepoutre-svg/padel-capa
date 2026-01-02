@@ -70,12 +70,14 @@ export interface Rating {
 }
 
 export interface CreatePartyRequest {
+  clubId?: string;
   location: string;
   latitude: number;
   longitude: number;
   dateTime: string;
   requiredLevel: number;
   notes?: string;
+  invitedPlayerIds?: string[];
 }
 
 export interface SearchPartiesParams {

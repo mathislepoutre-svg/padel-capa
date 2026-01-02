@@ -46,9 +46,20 @@ export class GeolocationService {
       this.loadingSignal.set(false);
       return pos;
     } catch (error: any) {
-      this.errorSignal.set(error.message || 'Erreur de geolocalisation');
+      // Set error message for user
+      const errorMessage = error.message || 'Impossible d\'obtenir votre position';
+      this.errorSignal.set(errorMessage);
+
+      console.warn('Geolocation failed, using Lille as default:', error);
+
+      // En cas d'erreur, utiliser Lille par défaut (où sont les clubs)
+      const defaultPos: Position = {
+        latitude: 50.6292,
+        longitude: 3.0573
+      };
+      this.positionSignal.set(defaultPos);
       this.loadingSignal.set(false);
-      return null;
+      return defaultPos;
     }
   }
 

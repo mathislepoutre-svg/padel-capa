@@ -1,0 +1,39 @@
+@if (visible()) {
+  <div class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm animate-slide-up">
+    <!-- Success Card -->
+    <div class="glass-card rounded-3xl p-8 md:p-12 max-w-md mx-4 text-center relative overflow-hidden">
+      <!-- Glow effects -->
+      <div class="absolute top-0 right-0 w-64 h-64 bg-[#00d4ff]/20 rounded-full blur-3xl -mr-20 -mt-20"></div>
+      <div class="absolute bottom-0 left-0 w-48 h-48 bg-[#ffd700]/20 rounded-full blur-3xl -ml-10 -mb-10"></div>
+
+      <!-- Content -->
+      <div class="relative z-10">
+        <!-- Success Icon -->
+        <div class="w-20 h-20 mx-auto mb-6 bg-gradient-to-br from-[#00d4ff] to-[#0099cc] rounded-full flex items-center justify-center shadow-[0_0_40px_rgba(0,212,255,0.5)] animate-bounce-ball">
+          <svg class="w-10 h-10 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+          </svg>
+        </div>
+
+        <!-- Message -->
+        <h2 class="text-3xl font-black text-white mb-3">
+          Parfait !
+        </h2>
+        <p class="text-gray-400 text-base font-medium">
+          Votre action a été effectuée avec succès
+        </p>
+      </div>
+    </div>
+
+    <!-- Confetti -->
+    @for (piece of confettiPieces(); track $index) {
+      <div
+        class="confetti-piece"
+        [style.background-color]="piece.color"
+        [style.left]="piece.left"
+        [style.animation-delay]="piece.delay"
+        [style.animation-duration]="piece.duration">
+      </div>
+    }
+  </div>
+}

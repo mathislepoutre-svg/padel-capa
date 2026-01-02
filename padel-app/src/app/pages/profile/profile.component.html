@@ -1,138 +1,514 @@
-<div class="flex-1 overflow-y-auto pb-24 bg-slate-50">
-  <!-- Settings Button -->
-  <header class="absolute top-0 w-full z-10 p-5 flex justify-end">
-    <button class="w-9 h-9 rounded-full bg-white/80 backdrop-blur border border-slate-200 flex items-center justify-center text-slate-600 hover:bg-slate-50 transition-colors shadow-sm">
-      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
-      </svg>
-    </button>
-  </header>
-
+<div class="flex-1 overflow-y-auto no-scrollbar pb-24 md:pb-8">
   <!-- Profile Header -->
-  <section class="pt-14 px-5 pb-8 flex flex-col items-center border-b border-slate-100 bg-gradient-to-b from-slate-50 to-white">
-    <div class="relative mb-4">
+  <section class="px-6 md:px-8 pt-6 pb-8 flex flex-col items-center relative">
+    <div class="relative mb-5">
       @if (authService.currentUser()?.profilePicture) {
-        <img [src]="authService.currentUser()?.profilePicture" class="w-24 h-24 rounded-full object-cover border-4 border-white shadow-lg shadow-slate-200/50" />
+        <img [src]="authService.currentUser()?.profilePicture" class="w-28 h-28 rounded-full object-cover border-4 border-[#00d4ff]/30 shadow-[0_0_30px_rgba(0,212,255,0.3)]" />
       } @else {
-        <div class="w-24 h-24 rounded-full bg-gradient-to-br from-slate-700 to-slate-900 border-4 border-white shadow-lg shadow-slate-200/50 flex items-center justify-center">
-          <span class="text-2xl font-bold text-white">
+        <div class="w-28 h-28 rounded-full bg-gradient-to-br from-[#00d4ff] to-[#0099cc] border-4 border-[#00d4ff]/30 shadow-[0_0_30px_rgba(0,212,255,0.3)] flex items-center justify-center">
+          <span class="text-3xl font-black text-black">
             {{ authService.currentUser()?.firstName?.charAt(0) }}{{ authService.currentUser()?.lastName?.charAt(0) }}
           </span>
         </div>
       }
-      <div class="absolute bottom-0 right-0 w-7 h-7 bg-slate-900 rounded-full border-[3px] border-white flex items-center justify-center text-white">
-        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path>
+      <div class="absolute bottom-1 right-1 w-8 h-8 bg-[#00d4ff] rounded-full border-4 border-[#0a1628] flex items-center justify-center shadow-[0_0_15px_rgba(0,212,255,0.5)]">
+        <svg class="w-4 h-4 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
         </svg>
       </div>
     </div>
-    <h1 class="text-xl font-semibold tracking-tight text-slate-900 mb-1">
+    <h1 class="text-2xl md:text-3xl font-black tracking-tight text-white mb-2">
       {{ authService.currentUser()?.firstName }} {{ authService.currentUser()?.lastName }}
     </h1>
-    <p class="text-xs font-medium text-slate-400">
+    <p class="text-sm font-medium text-gray-400 mb-4">
       &#64;{{ authService.currentUser()?.firstName?.toLowerCase() }}_padel • {{ authService.currentUser()?.city }}, FR
     </p>
-    <div class="mt-5 flex items-center gap-2 px-3 py-1.5 bg-slate-900 text-white rounded-full shadow-lg shadow-slate-900/20">
-      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path>
+    <div class="flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-[#00d4ff] to-[#0099cc] rounded-full shadow-[0_0_25px_rgba(0,212,255,0.4)]">
+      <svg class="w-5 h-5 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path>
       </svg>
-      <span class="text-xs font-semibold tracking-wide">
+      <span class="text-sm font-black text-black tracking-wide">
         Niveau {{ authService.currentUser()?.calculatedLevel?.toFixed(1) || authService.currentUser()?.declaredLevel || '-' }}
       </span>
     </div>
   </section>
 
-  <!-- Stats -->
-  <section class="p-5">
-    <div class="grid grid-cols-3 gap-3">
-      <div class="p-3 bg-white rounded-xl border border-slate-100 flex flex-col items-center shadow-sm">
-        <span class="text-[10px] text-slate-400 font-medium uppercase tracking-wide">Matchs</span>
-        <span class="text-lg font-bold text-slate-900 mt-0.5">{{ authService.currentUser()?.totalMatches || 0 }}</span>
-      </div>
-      <div class="p-3 bg-white rounded-xl border border-slate-100 flex flex-col items-center shadow-sm">
-        <span class="text-[10px] text-slate-400 font-medium uppercase tracking-wide">Victoires</span>
-        <span class="text-lg font-bold text-slate-900 mt-0.5">{{ getWinRate() }}%</span>
-      </div>
-      <div class="p-3 bg-white rounded-xl border border-slate-100 flex flex-col items-center shadow-sm">
-        <span class="text-[10px] text-slate-400 font-medium uppercase tracking-wide">Fiabilite</span>
-        <span class="text-lg font-bold mt-0.5" [class]="getReliabilityColor()">{{ getReliabilityPercent() }}%</span>
-      </div>
+  <!-- Tabs -->
+  <section class="px-6 md:px-8 pt-2 pb-6">
+    <div class="glass-card p-1.5 rounded-2xl inline-flex gap-2 w-full">
+      <button
+        (click)="activeTab.set('overview')"
+        [class.bg-[#00d4ff]]="activeTab() === 'overview'"
+        [class.text-black]="activeTab() === 'overview'"
+        [class.text-gray-400]="activeTab() !== 'overview'"
+        class="flex-1 py-2.5 rounded-xl text-xs font-extrabold uppercase tracking-wide transition-all"
+      >
+        Aperçu
+      </button>
+      <button
+        (click)="activeTab.set('stats')"
+        [class.bg-[#00d4ff]]="activeTab() === 'stats'"
+        [class.text-black]="activeTab() === 'stats'"
+        [class.text-gray-400]="activeTab() !== 'stats'"
+        class="flex-1 py-2.5 rounded-xl text-xs font-extrabold uppercase tracking-wide transition-all"
+      >
+        Stats
+      </button>
+      <button
+        (click)="activeTab.set('badges')"
+        [class.bg-[#00d4ff]]="activeTab() === 'badges'"
+        [class.text-black]="activeTab() === 'badges'"
+        [class.text-gray-400]="activeTab() !== 'badges'"
+        class="flex-1 py-2.5 rounded-xl text-xs font-extrabold uppercase tracking-wide transition-all"
+      >
+        Badges
+      </button>
+      <button
+        (click)="activeTab.set('rankings')"
+        [class.bg-[#00d4ff]]="activeTab() === 'rankings'"
+        [class.text-black]="activeTab() === 'rankings'"
+        [class.text-gray-400]="activeTab() !== 'rankings'"
+        class="flex-1 py-2.5 rounded-xl text-xs font-extrabold uppercase tracking-wide transition-all"
+      >
+        Ranking
+      </button>
     </div>
   </section>
 
-  <!-- Fair Play Score -->
-  <section class="px-5 pb-5">
-    <div class="bg-white rounded-xl border border-slate-100 p-4 shadow-sm">
-      <div class="flex items-center justify-between mb-3">
-        <span class="text-sm font-semibold text-slate-900">Score Fair-Play</span>
-        <span class="text-lg font-bold text-slate-900">
-          {{ authService.currentUser()?.fairPlayScore?.toFixed(1) || '-' }}/5
-        </span>
+  <!-- Overview Tab -->
+  @if (activeTab() === 'overview') {
+    <!-- Basic Stats -->
+    <section class="px-6 md:px-8 pb-6">
+      <div class="grid grid-cols-2 gap-4">
+        <div class="glass-card p-4 rounded-2xl flex flex-col items-center">
+          <span class="text-xs text-gray-400 font-bold uppercase tracking-wide">Matchs</span>
+          <span class="text-2xl font-black text-white mt-1">{{ authService.currentUser()?.totalMatches || 0 }}</span>
+        </div>
+        <div class="glass-card p-4 rounded-2xl flex flex-col items-center">
+          <span class="text-xs text-gray-400 font-bold uppercase tracking-wide">Victoires</span>
+          <span class="text-2xl font-black text-[#00d4ff] mt-1">{{ getWinRate() }}%</span>
+        </div>
+        <div class="glass-card p-4 rounded-2xl flex flex-col items-center">
+          <span class="text-xs text-gray-400 font-bold uppercase tracking-wide">Niveau</span>
+          <span class="text-2xl font-black text-white mt-1">{{ authService.currentUser()?.calculatedLevel?.toFixed(1) || authService.currentUser()?.declaredLevel || '-' }}</span>
+        </div>
+        <div class="glass-card p-4 rounded-2xl flex flex-col items-center">
+          <span class="text-xs text-gray-400 font-bold uppercase tracking-wide">Fiabilité</span>
+          <span class="text-2xl font-black mt-1" [class]="getReliabilityColor()">{{ getReliabilityPercent() }}%</span>
+        </div>
       </div>
-      <div class="w-full bg-slate-100 rounded-full h-2">
-        <div
-          class="bg-slate-900 h-2 rounded-full transition-all"
-          [style.width.%]="(authService.currentUser()?.fairPlayScore || 0) * 20"
-        ></div>
-      </div>
-    </div>
-  </section>
 
-  <!-- Recent Matches -->
-  <section class="px-5 pb-5">
-    <h2 class="text-sm font-semibold text-slate-900 mb-3">Derniers matchs</h2>
-    @if (loading()) {
-      <div class="flex items-center justify-center py-8">
-        <svg class="animate-spin h-6 w-6 text-slate-400" fill="none" viewBox="0 0 24 24">
-          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
-        </svg>
-      </div>
-    } @else {
-      <div class="space-y-2">
-        @for (match of matches().slice(0, 3); track match.id) {
-          <div class="bg-white rounded-xl border border-slate-100 p-3 shadow-sm flex items-center justify-between">
+      <!-- Streak -->
+      @if (authService.currentUser()?.currentStreak !== 0) {
+        <div class="mt-4 glass-card p-5 rounded-2xl">
+          <div class="flex items-center justify-between">
             <div class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-lg flex items-center justify-center"
-                [class]="getMatchResult(match) === 'win' ? 'bg-emerald-50 text-emerald-600' : getMatchResult(match) === 'loss' ? 'bg-red-50 text-red-500' : 'bg-slate-100 text-slate-500'">
-                @if (getMatchResult(match) === 'win') {
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                  </svg>
-                } @else if (getMatchResult(match) === 'loss') {
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-                  </svg>
-                } @else {
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                  </svg>
-                }
+              <div class="w-12 h-12 bg-[#ffd700]/20 rounded-xl flex items-center justify-center">
+                <span class="text-2xl">🔥</span>
               </div>
               <div>
-                <p class="text-sm font-medium text-slate-900">{{ match.party?.location || 'Match' }}</p>
-                <p class="text-xs text-slate-500">{{ formatDate(match.playedAt) }}</p>
+                <p class="text-xs text-gray-400 font-medium">Série en cours</p>
+                <p class="text-base font-black" [class]="getStreakColor()">{{ getStreakText() }}</p>
               </div>
             </div>
-            @if (match.scoreValidated) {
-              <span class="text-sm font-bold text-slate-700">
-                {{ match.set1Team1 }}-{{ match.set1Team2 }}
-              </span>
+            @if (authService.currentUser()?.bestWinStreak && authService.currentUser()!.bestWinStreak > 0) {
+              <div class="text-right">
+                <p class="text-xs text-gray-400 font-medium">Meilleure série</p>
+                <p class="text-base font-black text-white">{{ authService.currentUser()?.bestWinStreak }}</p>
+              </div>
             }
           </div>
-        } @empty {
-          <p class="text-center text-slate-400 py-4 text-sm">Aucun match joue</p>
+        </div>
+      }
+
+      <!-- Friends Link -->
+      <a routerLink="/friends" class="mt-4 glass-card rounded-2xl p-5 flex items-center justify-between hover:border-[#00d4ff30] transition-all group">
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 bg-[#00d4ff]/20 rounded-xl flex items-center justify-center">
+            <svg class="w-6 h-6 text-[#00d4ff]" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-sm font-black text-white group-hover:text-[#00d4ff] transition-colors">Mes amis</h3>
+            <p class="text-xs text-gray-400 font-medium">Gérer mes abonnements et abonnés</p>
+          </div>
+        </div>
+        <svg class="w-5 h-5 text-gray-400 group-hover:text-[#00d4ff] transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+        </svg>
+      </a>
+    </section>
+
+    <!-- Fair Play Score -->
+    <section class="px-6 md:px-8 pb-6">
+      <div class="glass-card rounded-2xl p-5">
+        <div class="flex items-center justify-between mb-4">
+          <span class="text-sm font-black text-white">Score Fair-Play</span>
+          <span class="text-xl font-black text-[#00d4ff]">
+            {{ authService.currentUser()?.fairPlayScore?.toFixed(1) || '-' }}/5
+          </span>
+        </div>
+        <div class="w-full bg-[#1a2332] rounded-full h-3">
+          <div
+            class="bg-gradient-to-r from-[#00d4ff] to-[#0099cc] h-3 rounded-full transition-all shadow-[0_0_10px_rgba(0,212,255,0.5)]"
+            [style.width.%]="(authService.currentUser()?.fairPlayScore || 0) * 20"
+          ></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Recent Matches -->
+    <section class="px-6 md:px-8 pb-6">
+      <h2 class="text-sm font-black text-white mb-4">Derniers matchs</h2>
+      @if (loading()) {
+        <div class="glass-card rounded-2xl p-8 flex items-center justify-center">
+          <svg class="animate-spin h-6 w-6 text-[#00d4ff]" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+          </svg>
+        </div>
+      } @else {
+        <div class="space-y-3">
+          @for (match of matches().slice(0, 3); track match.id) {
+            <div class="glass-card rounded-2xl p-4 flex items-center justify-between hover:border-[#00d4ff30] transition-all">
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-xl flex items-center justify-center"
+                  [class]="getMatchResult(match) === 'win' ? 'bg-emerald-500/20 text-emerald-400' : getMatchResult(match) === 'loss' ? 'bg-red-500/20 text-red-400' : 'bg-amber-500/20 text-amber-400'">
+                  @if (getMatchResult(match) === 'win') {
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                  } @else if (getMatchResult(match) === 'loss') {
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                  } @else {
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                  }
+                </div>
+                <div>
+                  <p class="text-sm font-bold text-white">{{ match.party?.location || 'Match' }}</p>
+                  <p class="text-xs text-gray-400 font-medium">{{ formatDate(match.playedAt) }}</p>
+                </div>
+              </div>
+              @if (match.scoreValidated) {
+                <span class="text-base font-black text-[#00d4ff]">
+                  {{ match.set1Team1 }}-{{ match.set1Team2 }}
+                </span>
+              }
+            </div>
+          } @empty {
+            <p class="glass-card rounded-2xl p-8 text-center text-gray-400 text-sm font-medium">Aucun match joué</p>
+          }
+        </div>
+      }
+    </section>
+  }
+
+  <!-- Stats Tab -->
+  @if (activeTab() === 'stats') {
+    <!-- Breakdown Scores -->
+    <section class="px-6 md:px-8 pb-6">
+      <h2 class="text-sm font-black text-white mb-4">Analyse détaillée</h2>
+      <div class="grid grid-cols-3 gap-4">
+        <div class="glass-card p-5 rounded-2xl flex flex-col items-center">
+          <span class="text-3xl mb-2">🎯</span>
+          <span class="text-xs text-gray-400 font-bold uppercase tracking-wide mb-1">Technique</span>
+          <span class="text-xl font-black text-[#00d4ff]">{{ authService.currentUser()?.techniqueScore?.toFixed(1) || '-' }}</span>
+        </div>
+        <div class="glass-card p-5 rounded-2xl flex flex-col items-center">
+          <span class="text-3xl mb-2">📊</span>
+          <span class="text-xs text-gray-400 font-bold uppercase tracking-wide mb-1">Régularité</span>
+          <span class="text-xl font-black text-[#00d4ff]">{{ authService.currentUser()?.consistencyScore?.toFixed(1) || '-' }}</span>
+        </div>
+        <div class="glass-card p-5 rounded-2xl flex flex-col items-center">
+          <span class="text-3xl mb-2">💪</span>
+          <span class="text-xs text-gray-400 font-bold uppercase tracking-wide mb-1">Clutch</span>
+          <span class="text-xl font-black text-[#00d4ff]">{{ authService.currentUser()?.clutchScore?.toFixed(1) || '-' }}</span>
+        </div>
+      </div>
+      <p class="text-xs text-gray-400 mt-3 text-center font-medium">
+        Scores calculés à partir de vos évaluations reçues
+      </p>
+    </section>
+
+    <!-- Level History Graph (simplified version) -->
+    <section class="px-6 md:px-8 pb-6">
+      <h2 class="text-sm font-black text-white mb-4">Évolution du niveau</h2>
+      <div class="glass-card rounded-2xl p-5">
+        @if (levelHistory().length > 0) {
+          <div class="flex items-end gap-1 h-32">
+            @for (entry of levelHistory(); track entry.id) {
+              <div class="flex-1 bg-gradient-to-t from-[#00d4ff] to-[#00d4ff]/50 rounded-t" [style.height.%]="(entry.calculatedLevel / 5) * 100"></div>
+            }
+          </div>
+          <div class="mt-4 flex items-center justify-between text-xs text-gray-400 font-medium">
+            <span>{{ formatDate(levelHistory()[0].createdAt) }}</span>
+            <span class="font-black text-[#00d4ff] text-base">{{ authService.currentUser()?.calculatedLevel?.toFixed(1) }}</span>
+            <span>Aujourd'hui</span>
+          </div>
+        } @else {
+          <p class="text-center text-gray-400 py-8 text-sm font-medium">Pas assez de données</p>
         }
       </div>
-    }
-  </section>
+    </section>
+
+    <!-- Recent Ratings -->
+    <section class="px-6 md:px-8 pb-6">
+      <h2 class="text-sm font-black text-white mb-4">Dernières évaluations reçues</h2>
+      <div class="space-y-3">
+        @for (rating of ratings().slice(0, 5); track rating.id) {
+          <div class="glass-card rounded-2xl p-4">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                @if (rating.giver.profilePicture) {
+                  <img [src]="rating.giver.profilePicture" class="w-12 h-12 rounded-full object-cover border-2 border-[#00d4ff]/20" />
+                } @else {
+                  <div class="w-12 h-12 rounded-full bg-gradient-to-br from-[#00d4ff] to-[#0099cc] flex items-center justify-center border-2 border-[#00d4ff]/20">
+                    <span class="text-sm font-black text-black">
+                      {{ rating.giver.firstName.charAt(0) }}{{ rating.giver.lastName.charAt(0) }}
+                    </span>
+                  </div>
+                }
+                <div>
+                  <p class="text-sm font-bold text-white">{{ rating.giver.firstName }} {{ rating.giver.lastName }}</p>
+                  <p class="text-xs text-gray-400 font-medium">{{ formatDate(rating.createdAt) }}</p>
+                </div>
+              </div>
+              <div class="text-right">
+                <p class="text-xl font-black text-[#00d4ff]">{{ rating.technicalLevel.toFixed(1) }}</p>
+                <p class="text-xs text-gray-400 font-medium">Fair-play: {{ rating.fairPlay }}/5</p>
+              </div>
+            </div>
+          </div>
+        } @empty {
+          <p class="glass-card rounded-2xl p-8 text-center text-gray-400 text-sm font-medium">Aucune évaluation reçue</p>
+        }
+      </div>
+    </section>
+  }
+
+  <!-- Badges Tab -->
+  @if (activeTab() === 'badges') {
+    <section class="p-5">
+      <!-- Progression Badges -->
+      <div class="mb-6">
+        <h3 class="text-xs font-bold text-white uppercase tracking-wider mb-4 flex items-center gap-2">
+          <span>📈</span> Progression
+        </h3>
+        <div class="grid grid-cols-4 gap-3">
+          <div class="flex flex-col items-center">
+            <div class="w-16 h-16 rounded-full bg-gradient-to-br from-[#00d4ff] to-[#0099cc] flex items-center justify-center text-2xl shadow-[0_0_20px_rgba(0,212,255,0.4)]">
+              🎯
+            </div>
+            <p class="text-[10px] text-white font-bold text-center mt-2">Première Victoire</p>
+            <p class="text-[9px] text-gray-400 text-center">Remporter son premier match</p>
+          </div>
+          <div class="flex flex-col items-center">
+            <div class="w-16 h-16 rounded-full bg-[#1a2332] border border-[#ffffff10] flex items-center justify-center text-2xl opacity-50">
+              📈
+            </div>
+            <p class="text-[10px] text-gray-400 font-medium text-center mt-2">Grimpeur</p>
+            <p class="text-[9px] text-gray-500 text-center">Niveau +1.0 en un mois</p>
+          </div>
+          <div class="flex flex-col items-center">
+            <div class="w-16 h-16 rounded-full bg-[#1a2332] border border-[#ffffff10] flex items-center justify-center text-2xl opacity-50">
+              ⭐
+            </div>
+            <p class="text-[10px] text-gray-400 font-medium text-center mt-2">Expert</p>
+            <p class="text-[9px] text-gray-500 text-center">Atteindre le niveau 5.0</p>
+          </div>
+          <div class="flex flex-col items-center">
+            <div class="w-16 h-16 rounded-full bg-[#1a2332] border border-[#ffffff10] flex items-center justify-center text-2xl opacity-50">
+              ⚔️
+            </div>
+            <p class="text-[10px] text-gray-400 font-medium text-center mt-2">Tueur de Géants</p>
+            <p class="text-[9px] text-gray-500 text-center">Battre 3 adversaires +1.5</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Activity Badges -->
+      <div class="mb-6">
+        <h3 class="text-xs font-bold text-white uppercase tracking-wider mb-4 flex items-center gap-2">
+          <span>📅</span> Activité
+        </h3>
+        <div class="grid grid-cols-4 gap-3">
+          <div class="flex flex-col items-center">
+            <div class="w-16 h-16 rounded-full bg-[#1a2332] border border-[#ffffff10] flex items-center justify-center text-2xl opacity-50">
+              📅
+            </div>
+            <p class="text-[10px] text-gray-400 font-medium text-center mt-2">Régulier</p>
+            <p class="text-[9px] text-gray-500 text-center">10 matchs en 30 jours</p>
+          </div>
+          <div class="flex flex-col items-center">
+            <div class="w-16 h-16 rounded-full bg-[#1a2332] border border-[#ffffff10] flex items-center justify-center text-2xl opacity-50">
+              🏆
+            </div>
+            <p class="text-[10px] text-gray-400 font-medium text-center mt-2">Vétéran</p>
+            <p class="text-[9px] text-gray-500 text-center">100 matchs au total</p>
+          </div>
+          <div class="flex flex-col items-center">
+            <div class="w-16 h-16 rounded-full bg-[#1a2332] border border-[#ffffff10] flex items-center justify-center text-2xl opacity-50">
+              🌅
+            </div>
+            <p class="text-[10px] text-gray-400 font-medium text-center mt-2">Lève-tôt</p>
+            <p class="text-[9px] text-gray-500 text-center">5 matchs avant 9h</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Skill Badges -->
+      <div class="mb-6">
+        <h3 class="text-xs font-bold text-white uppercase tracking-wider mb-4 flex items-center gap-2">
+          <span>🎮</span> Compétences
+        </h3>
+        <div class="grid grid-cols-4 gap-3">
+          <div class="flex flex-col items-center">
+            <div class="w-16 h-16 rounded-full bg-[#1a2332] border border-[#ffffff10] flex items-center justify-center text-2xl opacity-50">
+              👑
+            </div>
+            <p class="text-[10px] text-gray-400 font-medium text-center mt-2">Roi du Comeback</p>
+            <p class="text-[9px] text-gray-500 text-center">5 victoires après set 1 perdu</p>
+          </div>
+          <div class="flex flex-col items-center">
+            <div class="w-16 h-16 rounded-full bg-[#1a2332] border border-[#ffffff10] flex items-center justify-center text-2xl opacity-50">
+              🔥
+            </div>
+            <p class="text-[10px] text-gray-400 font-medium text-center mt-2">Série Gagnante</p>
+            <p class="text-[9px] text-gray-500 text-center">5 victoires d'affilée</p>
+          </div>
+          <div class="flex flex-col items-center">
+            <div class="w-16 h-16 rounded-full bg-[#1a2332] border border-[#ffffff10] flex items-center justify-center text-2xl opacity-50">
+              🧹
+            </div>
+            <p class="text-[10px] text-gray-400 font-medium text-center mt-2">Balayage</p>
+            <p class="text-[9px] text-gray-500 text-center">Gagner 6-0, 6-0</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Social Badges -->
+      <div class="mb-6">
+        <h3 class="text-xs font-bold text-white uppercase tracking-wider mb-4 flex items-center gap-2">
+          <span>🤝</span> Social & Fair-play
+        </h3>
+        <div class="grid grid-cols-4 gap-3">
+          <div class="flex flex-col items-center">
+            <div class="w-16 h-16 rounded-full bg-[#1a2332] border border-[#ffffff10] flex items-center justify-center text-2xl opacity-50">
+              🤝
+            </div>
+            <p class="text-[10px] text-gray-400 font-medium text-center mt-2">Fair-Player</p>
+            <p class="text-[9px] text-gray-500 text-center">Fair-play 4.8+ sur 20 matchs</p>
+          </div>
+          <div class="flex flex-col items-center">
+            <div class="w-16 h-16 rounded-full bg-[#1a2332] border border-[#ffffff10] flex items-center justify-center text-2xl opacity-50">
+              👥
+            </div>
+            <p class="text-[10px] text-gray-400 font-medium text-center mt-2">Joueur d'Équipe</p>
+            <p class="text-[9px] text-gray-500 text-center">10 partenaires différents</p>
+          </div>
+          <div class="flex flex-col items-center">
+            <div class="w-16 h-16 rounded-full bg-[#1a2332] border border-[#ffffff10] flex items-center justify-center text-2xl opacity-50">
+              🦋
+            </div>
+            <p class="text-[10px] text-gray-400 font-medium text-center mt-2">Papillon Social</p>
+            <p class="text-[9px] text-gray-500 text-center">25 amis</p>
+          </div>
+          <div class="flex flex-col items-center">
+            <div class="w-16 h-16 rounded-full bg-[#1a2332] border border-[#ffffff10] flex items-center justify-center text-2xl opacity-50">
+              📋
+            </div>
+            <p class="text-[10px] text-gray-400 font-medium text-center mt-2">Organisateur</p>
+            <p class="text-[9px] text-gray-500 text-center">Créer 10 parties</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  }
+
+  <!-- Rankings Tab -->
+  @if (activeTab() === 'rankings') {
+    <section class="p-5">
+      <!-- My Rankings -->
+      <div class="grid grid-cols-2 gap-3 mb-6">
+        <div class="glass-card p-4 rounded-2xl flex flex-col items-center">
+          <span class="text-[10px] text-gray-400 font-bold uppercase tracking-wider mb-1">Classement ville</span>
+          <span class="text-2xl font-black text-[#00d4ff]">{{ rankings()?.cityRank || '-' }}</span>
+          @if (rankings()?.percentile) {
+            <span class="text-xs text-gray-400 mt-1">Top {{ 100 - rankings()!.percentile!.percentile }}%</span>
+          }
+        </div>
+        <div class="glass-card p-4 rounded-2xl flex flex-col items-center">
+          <span class="text-[10px] text-gray-400 font-bold uppercase tracking-wider mb-1">Classement global</span>
+          <span class="text-2xl font-black text-[#00d4ff]">{{ rankings()?.globalRank || '-' }}</span>
+        </div>
+      </div>
+
+      <!-- City Leaderboard -->
+      @if (rankings()?.cityLeaderboard && rankings()!.cityLeaderboard.length > 0) {
+        <h3 class="text-sm font-bold text-white mb-4">Top {{ authService.currentUser()?.city }}</h3>
+        <div class="space-y-2 mb-6">
+          @for (player of rankings()!.cityLeaderboard; track player.id; let idx = $index) {
+            <div class="glass-card rounded-2xl p-4 flex items-center justify-between hover:border-[#00d4ff30] transition-all">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-full bg-gradient-to-br from-[#00d4ff] to-[#0099cc] flex items-center justify-center">
+                  <span class="text-xs font-black text-black">{{ idx + 1 }}</span>
+                </div>
+                <div>
+                  <p class="text-sm font-bold text-white">{{ player.firstName }} {{ player.lastName }}</p>
+                  <p class="text-xs text-gray-400">{{ player.totalMatches }} matchs</p>
+                </div>
+              </div>
+              <span class="text-lg font-black text-[#00d4ff]">{{ player.calculatedLevel.toFixed(1) }}</span>
+            </div>
+          }
+        </div>
+      }
+
+      <!-- Friend Comparison -->
+      @if (friendComparison() && friendComparison()!.totalFriends > 0) {
+        <h3 class="text-sm font-bold text-white mb-4">Comparaison amis</h3>
+        <div class="glass-card rounded-2xl p-5 mb-6">
+          <p class="text-xs text-gray-400 text-center font-medium">Vous êtes</p>
+          <p class="text-3xl font-black text-[#00d4ff] text-center my-2">{{ friendComparison()!.myRank }}{{ friendComparison()!.myRank === 1 ? 'er' : 'ème' }}</p>
+          <p class="text-xs text-gray-400 text-center">sur {{ friendComparison()!.totalFriends }} amis</p>
+        </div>
+      }
+
+      <!-- Monthly Comparison -->
+      @if (rankings()?.monthlyComparison) {
+        <h3 class="text-sm font-bold text-white mb-4">Progression mensuelle</h3>
+        <div class="grid grid-cols-2 gap-3">
+          <div class="glass-card p-4 rounded-2xl">
+            <p class="text-xs text-gray-400 font-bold uppercase tracking-wider mb-1">Ce mois-ci</p>
+            <p class="text-2xl font-black text-white">{{ rankings()!.monthlyComparison!.thisMonth.matches }}</p>
+            <p class="text-xs text-gray-400">matchs joués</p>
+            @if (rankings()!.monthlyComparison!.thisMonth.levelChange !== 0) {
+              <p class="text-xs font-bold mt-2"
+                [class]="rankings()!.monthlyComparison!.thisMonth.levelChange > 0 ? 'text-emerald-400' : 'text-red-400'">
+                {{ rankings()!.monthlyComparison!.thisMonth.levelChange > 0 ? '+' : '' }}{{ rankings()!.monthlyComparison!.thisMonth.levelChange.toFixed(1) }}
+              </p>
+            }
+          </div>
+          <div class="glass-card p-4 rounded-2xl">
+            <p class="text-xs text-gray-400 font-bold uppercase tracking-wider mb-1">Mois dernier</p>
+            <p class="text-2xl font-black text-white">{{ rankings()!.monthlyComparison!.lastMonth.matches }}</p>
+            <p class="text-xs text-gray-400">matchs joués</p>
+          </div>
+        </div>
+      }
+    </section>
+  }
 
   <!-- Logout -->
   <section class="px-5 pb-8">
     <button
       (click)="logout()"
-      class="w-full py-3 rounded-xl border border-red-200 text-red-600 font-semibold hover:bg-red-50 transition-colors text-sm"
+      class="w-full py-3.5 rounded-2xl glass-card border border-red-500/30 text-red-400 font-bold hover:bg-red-500/10 hover:border-red-500/50 transition-all text-sm"
     >
       Se deconnecter
     </button>

@@ -1,0 +1,45 @@
+/* Custom Gradients & Backgrounds */
+.bg-mesh {
+    background-color: #0f172a;
+    background-image:
+        radial-gradient(at 27% 37%, rgba(79, 70, 229, 0.15) 0px, transparent 50%),
+        radial-gradient(at 97% 21%, rgba(16, 185, 129, 0.1) 0px, transparent 50%),
+        radial-gradient(at 52% 99%, rgba(99, 102, 241, 0.15) 0px, transparent 50%);
+}
+
+/* Animations */
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+}
+.animate-float { animation: float 6s ease-in-out infinite; }
+
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Scroll Animation Classes */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+}
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.delay-100 { transition-delay: 100ms; }
+.delay-200 { transition-delay: 200ms; }
+
+/* Utility */
+.glass-panel {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+    display: none;
+}

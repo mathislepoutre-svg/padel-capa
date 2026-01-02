@@ -3,7 +3,9 @@ import { CommonModule } from '@angular/common';
 import { RouterLink, Router } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
 import { ApiService } from '../../services/api.service';
+import { GeolocationService } from '../../services/geolocation.service';
 import { Match } from '../../models/party.model';
+import { Club } from '../../models/club.model';
 
 @Component({
   selector: 'app-home',
@@ -13,16 +15,22 @@ import { Match } from '../../models/party.model';
 })
 export class HomeComponent implements OnInit {
   nextMatch = signal<Match | null>(null);
+  clubs = signal<Club[]>([]);
   loading = signal(true);
+  clubsLoading = signal(true);
 
   constructor(
     public authService: AuthService,
     private apiService: ApiService,
-    private router: Router
+    private router: Router,
+    private geolocationService: GeolocationService
   ) {}
 
-  ngOnInit(): void {
+  async ngOnInit(): Promise<void> {
     this.loadNextMatch();
+    // Initialize geolocation first
+    await this.geolocationService.getCurrentPosition();
+    this.loadNearbyClubs();
   }
 
   loadNextMatch(): void {
@@ -38,6 +46,40 @@ export class HomeComponent implements OnInit {
         this.loading.set(false);
       }
     });
+  }
+
+  loadNearbyClubs(): void {
+    this.clubsLoading.set(true);
+    const position = this.geolocationService.position();
+
+    if (position) {
+      this.apiService.getClubs({
+        latitude: position.latitude,
+        longitude: position.longitude,
+        maxDistance: 50
+      }).subscribe({
+        next: (clubs) => {
+          this.clubs.set(clubs.slice(0, 5)); // Afficher max 5 clubs
+          this.clubsLoading.set(false);
+        },
+        error: (err) => {
+          console.error('Erreur lors du chargement des clubs:', err);
+          this.clubsLoading.set(false);
+        }
+      });
+    } else {
+      // Fallback: charger tous les clubs
+      this.apiService.getClubs().subscribe({
+        next: (clubs) => {
+          this.clubs.set(clubs.slice(0, 5));
+          this.clubsLoading.set(false);
+        },
+        error: (err) => {
+          console.error('Erreur lors du chargement des clubs:', err);
+          this.clubsLoading.set(false);
+        }
+      });
+    }
   }
 
   getGreeting(): string {
@@ -68,12 +110,32 @@ export class HomeComponent implements OnInit {
 
   getWinRate(): number {
     const user = this.authService.currentUser();
-    if (!user || user.totalMatches === 0) return 0;
+    if (!user || !user.totalMatches || user.totalMatches === 0 || !user.wins) return 0;
     return Math.round((user.wins / user.totalMatches) * 100);
   }
 
   getLevelLabel(level: number): string {
-    const labels = ['', 'Debutant', 'Intermediaire', 'Confirme', 'Avance', 'Expert'];
+    const labels: { [key: number]: string } = {
+      1: 'Débutant',
+      1.5: 'Débutant',
+      2: 'Débutant +',
+      2.5: 'Débutant +',
+      3: 'Élémentaire',
+      3.5: 'Élémentaire',
+      4: 'Intermédiaire',
+      4.5: 'Intermédiaire',
+      5: 'Intermédiaire +',
+      5.5: 'Intermédiaire +',
+      6: 'Avancé',
+      6.5: 'Avancé',
+      7: 'Avancé +',
+      7.5: 'Avancé +',
+      8: 'Expert',
+      8.5: 'Expert',
+      9: 'Expert +',
+      9.5: 'Expert +',
+      10: 'Élite'
+    };
     return labels[level] || `Niveau ${level}`;
   }
 

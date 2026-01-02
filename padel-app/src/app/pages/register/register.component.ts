@@ -27,11 +27,25 @@ export class RegisterComponent {
   locationLoading = signal(false);
 
   levels = [
-    { value: 1, label: 'Debutant' },
-    { value: 2, label: 'Intermediaire' },
-    { value: 3, label: 'Confirme' },
-    { value: 4, label: 'Avance' },
-    { value: 5, label: 'Expert' }
+    { value: 1, label: '1.0 - Débutant' },
+    { value: 1.5, label: '1.5 - Débutant' },
+    { value: 2, label: '2.0 - Débutant +' },
+    { value: 2.5, label: '2.5 - Débutant +' },
+    { value: 3, label: '3.0 - Élémentaire' },
+    { value: 3.5, label: '3.5 - Élémentaire' },
+    { value: 4, label: '4.0 - Intermédiaire' },
+    { value: 4.5, label: '4.5 - Intermédiaire' },
+    { value: 5, label: '5.0 - Intermédiaire +' },
+    { value: 5.5, label: '5.5 - Intermédiaire +' },
+    { value: 6, label: '6.0 - Avancé' },
+    { value: 6.5, label: '6.5 - Avancé' },
+    { value: 7, label: '7.0 - Avancé +' },
+    { value: 7.5, label: '7.5 - Avancé +' },
+    { value: 8, label: '8.0 - Expert' },
+    { value: 8.5, label: '8.5 - Expert' },
+    { value: 9, label: '9.0 - Expert +' },
+    { value: 9.5, label: '9.5 - Expert +' },
+    { value: 10, label: '10.0 - Élite' }
   ];
 
   constructor(
@@ -62,8 +76,8 @@ export class RegisterComponent {
       return;
     }
 
-    if (this.password.length < 6) {
-      this.error.set('Le mot de passe doit contenir au moins 6 caracteres');
+    if (this.password.length < 8) {
+      this.error.set('Le mot de passe doit contenir au moins 8 caracteres');
       return;
     }
 

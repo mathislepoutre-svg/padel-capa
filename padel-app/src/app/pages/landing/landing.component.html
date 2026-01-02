@@ -1,0 +1,676 @@
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 top-0 transition-all duration-300 backdrop-blur-md border-b border-slate-200/50 bg-white/80" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-2 group">
+                <div class="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center text-white font-bold text-lg group-hover:scale-110 transition-transform">P</div>
+                <span class="font-heading font-bold text-xl tracking-tighter text-slate-900">PADEL<span class="text-indigo-600">MATCH</span></span>
+            </a>
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#features" class="text-sm font-medium text-slate-600 hover:text-indigo-600 transition-colors">Fonctionnalités</a>
+                <a href="#temoignages" class="text-sm font-medium text-slate-600 hover:text-indigo-600 transition-colors">Témoignages</a>
+                <a href="#faq" class="text-sm font-medium text-slate-600 hover:text-indigo-600 transition-colors">FAQ</a>
+            </div>
+            <a routerLink="/login" class="bg-slate-900 text-white px-5 py-2.5 rounded-xl text-sm font-semibold hover:bg-indigo-600 transition-colors shadow-lg shadow-indigo-500/20">
+                Se connecter
+            </a>
+        </div>
+    </nav>
+
+    <!-- 1. HERO SECTION -->
+    <header class="relative min-h-screen flex items-center pt-20 overflow-hidden bg-mesh">
+        <!-- Particles -->
+        <div class="absolute inset-0 opacity-20 pointer-events-none" style="background-image: radial-gradient(#4f46e5 1px, transparent 1px); background-size: 40px 40px;"></div>
+
+        <div class="max-w-7xl mx-auto px-6 w-full grid lg:grid-cols-2 gap-12 items-center relative z-10">
+            <!-- Text Content -->
+            <div class="space-y-8 reveal">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 text-xs font-medium uppercase tracking-wider">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    Maintenant disponible en version Web
+                </div>
+
+                <h1 class="text-5xl lg:text-7xl font-extrabold text-white leading-[1.1] tracking-tight">
+                    Trouvez vos <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-br from-indigo-400 to-emerald-400">partenaires de padel</span>
+                    en 2 clics
+                </h1>
+
+                <p class="text-lg lg:text-xl text-slate-300 font-light leading-relaxed max-w-lg">
+                    Fini les groupes WhatsApp interminables. Rejoignez la plateforme et trouvez des matchs à votre niveau instantanément depuis votre navigateur.
+                </p>
+
+                <div class="flex flex-col sm:flex-row gap-4 pt-4">
+                    <a routerLink="/register" class="px-8 py-4 bg-slate-900 border-2 border-indigo-600 rounded-xl text-white font-semibold hover:bg-indigo-600 hover:shadow-[0_0_30px_rgba(79,70,229,0.4)] transition-all duration-300 text-base flex items-center justify-center gap-2 group">
+                        <iconify-icon icon="lucide:rocket" width="20"></iconify-icon>
+                        Créer un compte gratuit
+                    </a>
+                    <a href="#features" class="px-8 py-4 bg-transparent border-2 border-slate-600 rounded-xl text-slate-100 font-medium hover:border-indigo-500 hover:text-white transition-all duration-300 text-base flex items-center justify-center gap-2">
+                        <iconify-icon icon="lucide:play-circle" width="20"></iconify-icon>
+                        Voir comment ça marche
+                    </a>
+                </div>
+            </div>
+
+            <!-- Phone Mockup -->
+            <div class="relative lg:h-[800px] flex items-center justify-center lg:justify-end reveal delay-200">
+                <!-- Glow Effect -->
+                <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-indigo-600/20 rounded-full blur-[80px]"></div>
+
+                <!-- Phone Frame -->
+                <div class="relative w-[300px] h-[600px] bg-slate-900 rounded-[3rem] border-8 border-slate-800 shadow-2xl animate-float overflow-hidden z-20 ring-1 ring-white/10">
+                    <!-- Notch -->
+                    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-32 h-6 bg-slate-800 rounded-b-xl z-30"></div>
+
+                    <!-- Screen Content -->
+                    <div class="w-full h-full bg-slate-900 overflow-hidden flex flex-col relative">
+                        <!-- App Header -->
+                        <div class="pt-10 px-6 pb-4 flex justify-between items-center bg-slate-900/90 backdrop-blur z-20">
+                            <div>
+                                <h3 class="text-white font-bold text-lg">Bonjour, Alex 👋</h3>
+                                <p class="text-slate-400 text-xs">Niveau 4.5 (Avancé)</p>
+                            </div>
+                            <div class="w-8 h-8 rounded-full bg-gradient-to-br from-indigo-500 to-purple-500"></div>
+                        </div>
+
+                        <!-- Match Cards -->
+                        <div class="p-4 space-y-4">
+                            <!-- Card 1 -->
+                            <div class="bg-slate-800 p-4 rounded-xl border border-slate-700">
+                                <div class="flex justify-between mb-3">
+                                    <span class="text-white font-semibold text-sm">Match Amical</span>
+                                    <span class="text-emerald-400 text-xs font-medium bg-emerald-400/10 px-2 py-1 rounded">Il y a 2m</span>
+                                </div>
+                                <div class="flex items-center gap-3 mb-4">
+                                    <div class="w-10 h-10 bg-slate-700 rounded-full flex items-center justify-center text-xl">🎾</div>
+                                    <div>
+                                        <div class="text-slate-200 text-sm font-medium">Club Central Padel</div>
+                                        <div class="text-slate-500 text-xs">Aujourd'hui, 19:00</div>
+                                    </div>
+                                </div>
+                                <div class="flex -space-x-2 mb-4">
+                                    <div class="w-8 h-8 rounded-full bg-indigo-50 border-2 border-slate-800"></div>
+                                    <div class="w-8 h-8 rounded-full bg-purple-50 border-2 border-slate-800"></div>
+                                    <div class="w-8 h-8 rounded-full bg-slate-600 border-2 border-slate-800 flex items-center justify-center text-white text-xs border-dashed border-slate-500">?</div>
+                                    <div class="w-8 h-8 rounded-full bg-slate-600 border-2 border-slate-800 flex items-center justify-center text-white text-xs border-dashed border-slate-500">?</div>
+                                </div>
+                                <button class="w-full py-2 bg-indigo-600 rounded-lg text-white text-xs font-semibold">Rejoindre</button>
+                            </div>
+
+                            <!-- Card 2 -->
+                            <div class="bg-slate-800 p-4 rounded-xl border border-slate-700 opacity-60 scale-95 origin-top">
+                                <div class="flex justify-between mb-2">
+                                    <span class="text-white font-semibold text-sm">Tournoi Open</span>
+                                </div>
+                                <div class="h-2 bg-slate-700 rounded-full w-2/3 mb-2"></div>
+                                <div class="h-2 bg-slate-700 rounded-full w-1/2"></div>
+                            </div>
+                        </div>
+
+                        <!-- Bottom Nav -->
+                        <div class="absolute bottom-0 w-full bg-slate-900 border-t border-slate-800 p-4 flex justify-around text-slate-500">
+                            <iconify-icon icon="lucide:home" width="24" class="text-indigo-500"></iconify-icon>
+                            <iconify-icon icon="lucide:search" width="24"></iconify-icon>
+                            <iconify-icon icon="lucide:message-circle" width="24"></iconify-icon>
+                            <iconify-icon icon="lucide:user" width="24"></iconify-icon>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. PROBLÈME / SOLUTION -->
+    <section class="py-24 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-3xl md:text-5xl font-bold text-slate-900 text-center mb-16 font-heading tracking-tight reveal">
+                Le padel, c'est fun.<br>
+                <span class="text-slate-400">L'organiser, c'est l'enfer.</span>
+            </h2>
+
+            <div class="flex flex-col md:flex-row gap-8 relative items-center justify-center">
+                <!-- Problème -->
+                <div class="flex-1 bg-white border border-slate-200 rounded-2xl p-8 shadow-sm reveal w-full">
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4 p-4 bg-red-50/50 rounded-xl">
+                            <iconify-icon icon="lucide:x-circle" class="text-red-500 shrink-0 mt-1" width="24"></iconify-icon>
+                            <p class="text-slate-600 text-sm md:text-base">50 messages WhatsApp pour trouver le 4ème joueur</p>
+                        </div>
+                        <div class="flex items-start gap-4 p-4 bg-red-50/50 rounded-xl">
+                            <iconify-icon icon="lucide:x-circle" class="text-red-500 shrink-0 mt-1" width="24"></iconify-icon>
+                            <p class="text-slate-600 text-sm md:text-base">Niveaux hétérogènes qui gâchent la partie</p>
+                        </div>
+                        <div class="flex items-start gap-4 p-4 bg-red-50/50 rounded-xl">
+                            <iconify-icon icon="lucide:x-circle" class="text-red-500 shrink-0 mt-1" width="24"></iconify-icon>
+                            <p class="text-slate-600 text-sm md:text-base">Annulations de dernière minute sans remplaçant</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Divider -->
+                <div class="hidden md:flex flex-col items-center justify-center relative z-10 mx-4">
+                    <div class="w-16 h-1 rounded bg-gradient-to-r from-red-500 to-emerald-500"></div>
+                    <div class="w-8 h-8 bg-white rounded-full absolute border-2 border-slate-200 flex items-center justify-center shadow-lg">
+                        <iconify-icon icon="lucide:arrow-right" class="text-slate-400" width="16"></iconify-icon>
+                    </div>
+                </div>
+
+                <!-- Solution -->
+                <div class="flex-1 bg-gradient-to-br from-emerald-50 to-indigo-50 border-2 border-emerald-500/30 rounded-2xl p-8 shadow-xl shadow-emerald-500/10 reveal w-full">
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4 p-4 bg-white/80 backdrop-blur rounded-xl border-l-4 border-emerald-500 shadow-sm">
+                            <iconify-icon icon="lucide:check-circle-2" class="text-emerald-500 shrink-0 mt-1" width="24"></iconify-icon>
+                            <p class="text-slate-900 font-medium text-sm md:text-base">Match complet en 2 minutes chrono</p>
+                        </div>
+                        <div class="flex items-start gap-4 p-4 bg-white/80 backdrop-blur rounded-xl border-l-4 border-emerald-500 shadow-sm">
+                            <iconify-icon icon="lucide:check-circle-2" class="text-emerald-500 shrink-0 mt-1" width="24"></iconify-icon>
+                            <p class="text-slate-900 font-medium text-sm md:text-base">Algorithme de niveau précis (1.0 à 7.0)</p>
+                        </div>
+                        <div class="flex items-start gap-4 p-4 bg-white/80 backdrop-blur rounded-xl border-l-4 border-emerald-500 shadow-sm">
+                            <iconify-icon icon="lucide:check-circle-2" class="text-emerald-500 shrink-0 mt-1" width="24"></iconify-icon>
+                            <p class="text-slate-900 font-medium text-sm md:text-base">Liste d'attente automatique et fiable</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. COMMENT ÇA MARCHE -->
+    <section class="py-24 bg-white overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-3xl md:text-5xl font-bold text-slate-900 text-center mb-20 font-heading tracking-tight">Simple comme un smash</h2>
+
+            <div class="space-y-12 md:space-y-24">
+                <!-- Step 1 -->
+                <div class="flex flex-col md:flex-row items-center gap-12 group reveal">
+                    <div class="flex-1 order-2 md:order-1 relative">
+                        <div class="bg-indigo-50 w-64 h-64 rounded-full absolute -top-10 -left-10 blur-3xl opacity-50"></div>
+                        <div class="relative bg-white border border-slate-100 p-2 rounded-2xl shadow-xl transform transition-transform group-hover:-translate-y-2 duration-300 w-full max-w-sm mx-auto">
+                            <div class="aspect-[4/3] bg-slate-100 rounded-xl overflow-hidden relative">
+                                <!-- Abstract UI Representation -->
+                                <div class="absolute inset-0 flex items-center justify-center">
+                                    <div class="w-3/4 bg-white rounded-lg shadow-sm p-4 space-y-3">
+                                        <div class="h-2 w-1/2 bg-slate-200 rounded"></div>
+                                        <div class="h-8 bg-slate-100 rounded border border-slate-200"></div>
+                                        <div class="flex gap-2">
+                                            <div class="h-20 w-1/3 bg-slate-100 rounded border border-slate-200"></div>
+                                            <div class="h-20 w-1/3 bg-slate-100 rounded border border-slate-200"></div>
+                                            <div class="h-20 w-1/3 bg-indigo-100 border-2 border-indigo-500 rounded"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex-1 order-1 md:order-2 space-y-6 md:pl-10">
+                        <div class="w-16 h-16 rounded-full bg-indigo-50 flex items-center justify-center mb-4">
+                            <iconify-icon icon="lucide:user-plus" class="text-indigo-600 text-3xl"></iconify-icon>
+                        </div>
+                        <h3 class="text-2xl font-bold text-slate-900">1. Créez votre profil</h3>
+                        <p class="text-slate-500 text-lg leading-relaxed">Indiquez votre niveau, votre côté préféré (gauche/droite) et vos clubs favoris. L'algo fait le reste.</p>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="flex flex-col md:flex-row items-center gap-12 group reveal">
+                    <div class="flex-1 order-1 space-y-6 md:pr-10 md:text-right">
+                        <div class="w-16 h-16 rounded-full bg-indigo-50 flex items-center justify-center mb-4 md:ml-auto">
+                            <iconify-icon icon="lucide:search" class="text-indigo-600 text-3xl"></iconify-icon>
+                        </div>
+                        <h3 class="text-2xl font-bold text-slate-900">2. Trouvez une partie</h3>
+                        <p class="text-slate-500 text-lg leading-relaxed">Découvrez les matchs ouverts autour de vous ou créez le vôtre en définissant l'heure et le niveau requis.</p>
+                    </div>
+                    <div class="flex-1 order-2 relative">
+                        <div class="bg-emerald-50 w-64 h-64 rounded-full absolute -bottom-10 -right-10 blur-3xl opacity-50"></div>
+                        <div class="relative bg-white border border-slate-100 p-2 rounded-2xl shadow-xl transform transition-transform group-hover:-translate-y-2 duration-300 w-full max-w-sm mx-auto">
+                            <div class="aspect-[4/3] bg-slate-100 rounded-xl overflow-hidden relative">
+                                <div class="absolute inset-0 flex items-center justify-center">
+                                    <div class="w-3/4 space-y-3">
+                                        <div class="bg-white p-3 rounded-lg shadow-sm border-l-4 border-indigo-500 flex justify-between items-center">
+                                            <div class="h-2 w-20 bg-slate-200 rounded"></div>
+                                            <div class="h-6 w-16 bg-indigo-600 rounded"></div>
+                                        </div>
+                                        <div class="bg-white p-3 rounded-lg shadow-sm opacity-60 flex justify-between items-center">
+                                            <div class="h-2 w-20 bg-slate-200 rounded"></div>
+                                            <div class="h-6 w-16 bg-slate-300 rounded"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. FONCTIONNALITÉS (Bento Grid) -->
+    <section id="features" class="py-24 bg-slate-900 relative overflow-hidden">
+        <!-- Mesh BG overlay -->
+        <div class="absolute inset-0 bg-mesh opacity-30"></div>
+
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <h2 class="text-3xl md:text-5xl font-bold text-white text-center mb-16 font-heading tracking-tight">Plus qu'une plateforme</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                <!-- Feature 1 -->
+                <div class="glass-panel rounded-2xl p-8 hover:-translate-y-2 transition-transform duration-300 group">
+                    <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-indigo-500 to-indigo-700 flex items-center justify-center mb-6 shadow-lg shadow-indigo-500/30">
+                        <iconify-icon icon="lucide:map-pin" class="text-white text-2xl"></iconify-icon>
+                    </div>
+                    <h3 class="text-xl font-semibold text-white mb-3">Géolocalisation</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Trouvez les terrains disponibles et les joueurs actifs dans un rayon de 20km autour de vous.</p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="glass-panel rounded-2xl p-8 hover:-translate-y-2 transition-transform duration-300 group">
+                    <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-amber-500 to-orange-500 flex items-center justify-center mb-6 shadow-lg shadow-amber-500/30">
+                        <iconify-icon icon="lucide:activity" class="text-white text-2xl"></iconify-icon>
+                    </div>
+                    <h3 class="text-xl font-semibold text-white mb-3">Niveau Dynamique</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Votre niveau évolue après chaque match en fonction du résultat et du niveau des adversaires.</p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="glass-panel rounded-2xl p-8 hover:-translate-y-2 transition-transform duration-300 group">
+                    <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-emerald-500 to-emerald-700 flex items-center justify-center mb-6 shadow-lg shadow-emerald-500/30">
+                        <iconify-icon icon="lucide:users" class="text-white text-2xl"></iconify-icon>
+                    </div>
+                    <h3 class="text-xl font-semibold text-white mb-3">Social Feed</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Suivez vos amis, commentez leurs victoires et partagez vos meilleures photos d'après-match.</p>
+                </div>
+
+                <!-- Feature 4 -->
+                <div class="glass-panel rounded-2xl p-8 hover:-translate-y-2 transition-transform duration-300 group">
+                    <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-pink-500 to-rose-500 flex items-center justify-center mb-6 shadow-lg shadow-pink-500/30">
+                        <iconify-icon icon="lucide:bell" class="text-white text-2xl"></iconify-icon>
+                    </div>
+                    <h3 class="text-xl font-semibold text-white mb-3">Alertes Match</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Recevez une notification dès qu'un match correspondant à votre niveau se crée près de chez vous.</p>
+                </div>
+
+                <!-- Feature 5 -->
+                <div class="glass-panel rounded-2xl p-8 hover:-translate-y-2 transition-transform duration-300 group">
+                    <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-blue-500 to-sky-500 flex items-center justify-center mb-6 shadow-lg shadow-blue-500/30">
+                        <iconify-icon icon="lucide:bar-chart-2" class="text-white text-2xl"></iconify-icon>
+                    </div>
+                    <h3 class="text-xl font-semibold text-white mb-3">Stats Avancées</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Analysez votre taux de victoire, vos partenaires favoris et votre progression mensuelle.</p>
+                </div>
+
+                <!-- Feature 6 -->
+                <div class="glass-panel rounded-2xl p-8 hover:-translate-y-2 transition-transform duration-300 group">
+                    <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-violet-500 to-purple-500 flex items-center justify-center mb-6 shadow-lg shadow-violet-500/30">
+                        <iconify-icon icon="lucide:trophy" class="text-white text-2xl"></iconify-icon>
+                    </div>
+                    <h3 class="text-xl font-semibold text-white mb-3">Tournois Clubs</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Inscrivez-vous aux tournois officiels de vos clubs partenaires directement depuis l'application.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. SOCIAL PROOF -->
+    <section id="temoignages" class="py-24 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-3xl md:text-5xl font-bold text-slate-900 text-center mb-16 font-heading tracking-tight">Ils ne jouent plus sans nous</h2>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="bg-white p-8 rounded-3xl border border-slate-100 shadow-lg relative reveal">
+                    <iconify-icon icon="lucide:quote" class="absolute top-8 right-8 text-indigo-50 text-5xl"></iconify-icon>
+                    <div class="flex items-center gap-4 mb-6 relative z-10">
+                        <img src="https://i.pravatar.cc/100?img=32" alt="Sarah" class="w-16 h-16 rounded-full border-2 border-indigo-600">
+                        <div>
+                            <h4 class="font-bold text-slate-900 text-lg">Sarah M.</h4>
+                            <div class="flex items-center gap-2">
+                                <span class="bg-indigo-50 text-indigo-600 px-3 py-0.5 rounded-full text-xs font-bold">Niveau 5.5</span>
+                                <span class="text-slate-400 text-sm">Lyon</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-slate-600 text-lg italic leading-relaxed mb-6">"Avant je galérais à trouver des joueurs de mon niveau le dimanche matin. Maintenant, je poste une annonce et en 10 minutes c'est bouclé. L'algo est bluffant."</p>
+                    <div class="flex items-center gap-2 text-emerald-600 font-semibold text-sm">
+                        <iconify-icon icon="lucide:check-circle"></iconify-icon>
+                        <span>47 parties jouées</span>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="bg-white p-8 rounded-3xl border border-slate-100 shadow-lg relative reveal delay-100">
+                    <iconify-icon icon="lucide:quote" class="absolute top-8 right-8 text-indigo-50 text-5xl"></iconify-icon>
+                    <div class="flex items-center gap-4 mb-6 relative z-10">
+                        <img src="https://i.pravatar.cc/100?img=11" alt="Thomas" class="w-16 h-16 rounded-full border-2 border-indigo-600">
+                        <div>
+                            <h4 class="font-bold text-slate-900 text-lg">Thomas D.</h4>
+                            <div class="flex items-center gap-2">
+                                <span class="bg-indigo-50 text-indigo-600 px-3 py-0.5 rounded-full text-xs font-bold">Niveau 3.0</span>
+                                <span class="text-slate-400 text-sm">Bordeaux</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-slate-600 text-lg italic leading-relaxed mb-6">"Je débutais le padel et j'avais peur de gêner. La plateforme m'a mis en relation avec d'autres débutants super sympas. On progresse ensemble maintenant !"</p>
+                    <div class="flex items-center gap-2 text-emerald-600 font-semibold text-sm">
+                        <iconify-icon icon="lucide:check-circle"></iconify-icon>
+                        <span>23 parties jouées</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. STATS -->
+    <section class="py-20 bg-gradient-to-br from-indigo-600 to-violet-600 relative overflow-hidden">
+        <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMSIgY3k9IjEiIHI9IjEiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC4xKSIvPjwvc3ZnPg==')] opacity-20"></div>
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="flex flex-col md:flex-row justify-around items-center gap-12 md:gap-0">
+                <div class="text-center reveal">
+                    <iconify-icon icon="lucide:unlock" class="text-white/80 text-5xl mb-4"></iconify-icon>
+                    <div class="text-5xl md:text-7xl font-extrabold text-white mb-2 font-mono">100%</div>
+                    <div class="text-indigo-100 font-medium tracking-wide uppercase text-sm">Accès Gratuit</div>
+                </div>
+
+                <div class="hidden md:block w-px h-24 bg-white/20"></div>
+
+                <div class="text-center reveal delay-100">
+                    <iconify-icon icon="lucide:clock" class="text-white/80 text-5xl mb-4"></iconify-icon>
+                    <div class="text-5xl md:text-7xl font-extrabold text-white mb-2 font-mono">24/7</div>
+                    <div class="text-indigo-100 font-medium tracking-wide uppercase text-sm">Matchs Disponibles</div>
+                </div>
+
+                <div class="hidden md:block w-px h-24 bg-white/20"></div>
+
+                <div class="text-center reveal delay-200">
+                    <iconify-icon icon="lucide:thumbs-up" class="text-white/80 text-5xl mb-4"></iconify-icon>
+                    <div class="text-5xl md:text-7xl font-extrabold text-white mb-2 font-mono">TOP</div>
+                    <div class="text-indigo-100 font-medium tracking-wide uppercase text-sm">Qualité des matchs</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. APP PREVIEW -->
+    <section class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center gap-16">
+            <div class="flex-1 order-2 md:order-1 flex justify-center reveal">
+                 <!-- Mockup Frame -->
+                 <div class="w-[320px] h-[650px] bg-slate-900 rounded-[3rem] shadow-[0_30px_60px_rgba(0,0,0,0.3)] border-8 border-slate-800 relative overflow-hidden ring-1 ring-slate-900/50">
+                    <!-- Screen Image Placeholder (CSS based UI) -->
+                    <div class="w-full h-full bg-slate-50 relative flex flex-col">
+                        <div class="h-40 bg-indigo-600 rounded-b-3xl p-6 pt-12 flex flex-col justify-between shadow-md z-10">
+                            <div class="flex justify-between items-center text-white">
+                                <iconify-icon icon="lucide:menu" width="24"></iconify-icon>
+                                <span class="font-bold">Mon Profil</span>
+                                <iconify-icon icon="lucide:settings" width="24"></iconify-icon>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <div class="w-14 h-14 bg-white rounded-full border-2 border-indigo-300"></div>
+                                <div>
+                                    <div class="text-white font-bold text-lg">Alexandre</div>
+                                    <div class="text-indigo-100 text-xs">Padel Addict</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-6 space-y-4 flex-1 overflow-hidden">
+                             <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-100 flex items-center justify-between">
+                                <div class="flex gap-3">
+                                    <div class="bg-emerald-100 p-2 rounded-lg text-emerald-600"><iconify-icon icon="lucide:trending-up"></iconify-icon></div>
+                                    <div>
+                                        <div class="text-slate-900 font-bold text-sm">Niveau 4.2</div>
+                                        <div class="text-slate-400 text-xs text-emerald-500">+0.1 cette semaine</div>
+                                    </div>
+                                </div>
+                             </div>
+                             <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-100">
+                                <div class="text-slate-900 font-bold text-sm mb-3">Prochains Matchs</div>
+                                <div class="space-y-2">
+                                    <div class="flex gap-3 items-center p-2 hover:bg-slate-50 rounded transition">
+                                        <div class="w-10 h-10 bg-slate-200 rounded-full"></div>
+                                        <div class="flex-1">
+                                            <div class="h-2 w-20 bg-slate-300 rounded mb-1"></div>
+                                            <div class="h-2 w-12 bg-slate-200 rounded"></div>
+                                        </div>
+                                        <div class="text-indigo-600 text-xs font-bold">18:00</div>
+                                    </div>
+                                    <div class="flex gap-3 items-center p-2 hover:bg-slate-50 rounded transition">
+                                        <div class="w-10 h-10 bg-slate-200 rounded-full"></div>
+                                        <div class="flex-1">
+                                            <div class="h-2 w-20 bg-slate-300 rounded mb-1"></div>
+                                            <div class="h-2 w-12 bg-slate-200 rounded"></div>
+                                        </div>
+                                        <div class="text-indigo-600 text-xs font-bold">Demain</div>
+                                    </div>
+                                </div>
+                             </div>
+                        </div>
+                        <div class="h-16 bg-white border-t border-slate-100 flex justify-around items-center text-slate-400">
+                             <div class="w-6 h-6 bg-indigo-600 rounded-full"></div>
+                        </div>
+                    </div>
+                 </div>
+            </div>
+
+            <div class="flex-1 order-1 md:order-2 space-y-8">
+                <h2 class="text-3xl md:text-5xl font-bold text-slate-900 font-heading tracking-tight">
+                    Votre vie de padel,<br>
+                    <span class="text-indigo-600">dans votre navigateur</span>
+                </h2>
+
+                <div class="space-y-6">
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-full bg-emerald-50 flex items-center justify-center shrink-0 mt-1">
+                            <iconify-icon icon="lucide:check" class="text-emerald-500 text-xl"></iconify-icon>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold text-slate-900">Statistiques détaillées</h4>
+                            <p class="text-slate-500 mt-1">Visualisez votre progression avec des graphiques clairs.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-full bg-emerald-50 flex items-center justify-center shrink-0 mt-1">
+                            <iconify-icon icon="lucide:check" class="text-emerald-500 text-xl"></iconify-icon>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold text-slate-900">Chat intégré</h4>
+                            <p class="text-slate-500 mt-1">Discutez avec vos partenaires sans quitter la plateforme.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-full bg-emerald-50 flex items-center justify-center shrink-0 mt-1">
+                            <iconify-icon icon="lucide:check" class="text-emerald-500 text-xl"></iconify-icon>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold text-slate-900">Historique des scores</h4>
+                            <p class="text-slate-500 mt-1">Retrouvez tous vos matchs passés et vos performances.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. FAQ -->
+    <section id="faq" class="py-24 bg-slate-50">
+        <div class="max-w-3xl mx-auto px-6">
+            <h2 class="text-3xl md:text-5xl font-bold text-slate-900 text-center mb-16 font-heading tracking-tight">Questions fréquentes</h2>
+
+            <div class="space-y-4">
+                <!-- Question 1 -->
+                <details class="group bg-white border border-slate-200 rounded-xl overflow-hidden transition-all duration-300 open:shadow-lg open:border-indigo-100">
+                    <summary class="flex justify-between items-center p-6 cursor-pointer list-none text-slate-900 font-semibold text-lg hover:bg-slate-50 transition-colors">
+                        Est-ce que c'est gratuit ?
+                        <span class="transform transition-transform duration-300 group-open:rotate-45 text-indigo-600">
+                            <iconify-icon icon="lucide:plus" width="24"></iconify-icon>
+                        </span>
+                    </summary>
+                    <div class="px-6 pb-6 text-slate-600 leading-relaxed">
+                        Oui, l'accès est 100% gratuit pour les joueurs. Vous pouvez créer un profil, rejoindre des matchs et discuter sans payer. Des fonctionnalités Premium seront disponibles ultérieurement.
+                    </div>
+                </details>
+
+                <!-- Question 2 -->
+                <details class="group bg-white border border-slate-200 rounded-xl overflow-hidden transition-all duration-300 open:shadow-lg open:border-indigo-100">
+                    <summary class="flex justify-between items-center p-6 cursor-pointer list-none text-slate-900 font-semibold text-lg hover:bg-slate-50 transition-colors">
+                        Comment est calculé mon niveau ?
+                        <span class="transform transition-transform duration-300 group-open:rotate-45 text-indigo-600">
+                            <iconify-icon icon="lucide:plus" width="24"></iconify-icon>
+                        </span>
+                    </summary>
+                    <div class="px-6 pb-6 text-slate-600 leading-relaxed">
+                        À l'inscription, vous auto-évaluez votre niveau. Ensuite, notre algorithme l'ajuste après chaque match validé par les 4 joueurs, en fonction du résultat et du niveau de vos adversaires.
+                    </div>
+                </details>
+
+                <!-- Question 3 -->
+                <details class="group bg-white border border-slate-200 rounded-xl overflow-hidden transition-all duration-300 open:shadow-lg open:border-indigo-100">
+                    <summary class="flex justify-between items-center p-6 cursor-pointer list-none text-slate-900 font-semibold text-lg hover:bg-slate-50 transition-colors">
+                        Puis-je réserver un terrain ?
+                        <span class="transform transition-transform duration-300 group-open:rotate-45 text-indigo-600">
+                            <iconify-icon icon="lucide:plus" width="24"></iconify-icon>
+                        </span>
+                    </summary>
+                    <div class="px-6 pb-6 text-slate-600 leading-relaxed">
+                        Nous sommes partenaires avec plus de 50 clubs en France. Pour ces clubs, la réservation est directe. Pour les autres, nous vous fournissons le numéro de téléphone pour réserver en un clic.
+                    </div>
+                </details>
+
+                <!-- Question 4 -->
+                <details class="group bg-white border border-slate-200 rounded-xl overflow-hidden transition-all duration-300 open:shadow-lg open:border-indigo-100">
+                    <summary class="flex justify-between items-center p-6 cursor-pointer list-none text-slate-900 font-semibold text-lg hover:bg-slate-50 transition-colors">
+                        Que faire si quelqu'un annule ?
+                        <span class="transform transition-transform duration-300 group-open:rotate-45 text-indigo-600">
+                            <iconify-icon icon="lucide:plus" width="24"></iconify-icon>
+                        </span>
+                    </summary>
+                    <div class="px-6 pb-6 text-slate-600 leading-relaxed">
+                        Le système de liste d'attente permet de trouver un remplaçant immédiatement. Les joueurs qui annulent régulièrement voient leur score de fiabilité baisser.
+                    </div>
+                </details>
+
+                <!-- Question 5 -->
+                <details class="group bg-white border border-slate-200 rounded-xl overflow-hidden transition-all duration-300 open:shadow-lg open:border-indigo-100">
+                    <summary class="flex justify-between items-center p-6 cursor-pointer list-none text-slate-900 font-semibold text-lg hover:bg-slate-50 transition-colors">
+                        Comment sont formées les équipes ?
+                        <span class="transform transition-transform duration-300 group-open:rotate-45 text-indigo-600">
+                            <iconify-icon icon="lucide:plus" width="24"></iconify-icon>
+                        </span>
+                    </summary>
+                    <div class="px-6 pb-6 text-slate-600 leading-relaxed">
+                        Les 4 premiers joueurs inscrits forment la partie. Les équipes sont assignées automatiquement (joueurs 1&2 vs 3&4) pour un match équilibré basé sur les niveaux.
+                    </div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. FOOTER CTA -->
+    <section class="py-24 relative overflow-hidden bg-slate-900">
+        <!-- Background Effects -->
+        <div class="absolute top-0 left-0 w-[500px] h-[500px] bg-indigo-600/20 rounded-full blur-[100px] animate-float"></div>
+        <div class="absolute bottom-0 right-0 w-[600px] h-[600px] bg-emerald-500/10 rounded-full blur-[100px] animate-float" style="animation-direction: reverse;"></div>
+
+        <div class="max-w-4xl mx-auto px-6 text-center relative z-10">
+            <h2 class="text-4xl md:text-6xl font-extrabold text-white mb-6 font-heading tracking-tight">
+                Prêt à entrer sur <br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-emerald-400">le terrain ?</span>
+            </h2>
+            <p class="text-xl text-slate-300 mb-12">Rejoignez la communauté et ne manquez plus jamais une partie.</p>
+
+            <div class="flex justify-center">
+                <!-- Single Web App CTA Button -->
+                <a routerLink="/register" class="bg-indigo-600 text-white px-8 py-4 rounded-xl flex items-center gap-3 hover:scale-105 transition-all duration-300 shadow-2xl hover:shadow-indigo-500/50 hover:bg-indigo-500 border border-indigo-400/20">
+                    <iconify-icon icon="lucide:zap" width="24"></iconify-icon>
+                    <span class="font-bold text-lg">Créer mon profil gratuitement</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 10. FOOTER -->
+    <footer class="bg-[#0a0f1a] border-t border-slate-800 pt-20 pb-10 text-slate-400 text-sm">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+            <div class="col-span-1">
+                <a href="#" class="flex items-center gap-2 mb-6">
+                    <div class="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center text-white font-bold text-lg">P</div>
+                    <span class="font-heading font-bold text-xl tracking-tighter text-white">PADEL<span class="text-indigo-600">MATCH</span></span>
+                </a>
+                <p class="text-slate-500 mb-6 italic">Le match parfait, à chaque fois.</p>
+                <div class="flex gap-4">
+                    <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-indigo-600 hover:text-white transition-all"><iconify-icon icon="lucide:instagram" width="18"></iconify-icon></a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-indigo-600 hover:text-white transition-all"><iconify-icon icon="lucide:twitter" width="18"></iconify-icon></a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-indigo-600 hover:text-white transition-all"><iconify-icon icon="lucide:linkedin" width="18"></iconify-icon></a>
+                </div>
+            </div>
+
+            <div>
+                <h4 class="text-white font-bold uppercase tracking-wider mb-6 text-xs">Produit</h4>
+                <ul class="space-y-3">
+                    <li><a routerLink="/register" class="hover:text-indigo-500 transition-colors">S'inscrire</a></li>
+                    <li><a href="#features" class="hover:text-indigo-500 transition-colors">Fonctionnalités</a></li>
+                    <li><a href="#" class="hover:text-indigo-500 transition-colors">Clubs Partenaires</a></li>
+                    <li><a href="#" class="hover:text-indigo-500 transition-colors">Tarifs</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="text-white font-bold uppercase tracking-wider mb-6 text-xs">Société</h4>
+                <ul class="space-y-3">
+                    <li><a href="#" class="hover:text-indigo-500 transition-colors">À propos</a></li>
+                    <li><a href="#" class="hover:text-indigo-500 transition-colors">Carrières</a></li>
+                    <li><a href="#" class="hover:text-indigo-500 transition-colors">Blog</a></li>
+                    <li><a href="#" class="hover:text-indigo-500 transition-colors">Presse</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="text-white font-bold uppercase tracking-wider mb-6 text-xs">Légal</h4>
+                <ul class="space-y-3">
+                    <li><a href="#" class="hover:text-indigo-500 transition-colors">Confidentialité</a></li>
+                    <li><a href="#" class="hover:text-indigo-500 transition-colors">CGU</a></li>
+                    <li><a href="#" class="hover:text-indigo-500 transition-colors">Mentions Légales</a></li>
+                    <li><a href="#" class="hover:text-indigo-500 transition-colors">Cookies</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 border-t border-slate-800 pt-10 text-center text-slate-600 text-xs">
+            © 2025 PadelMatch. Tous droits réservés. Fait avec <span class="text-red-500">♥</span> pour le Padel.
+        </div>
+    </footer>
+
+    <!-- Simple Scroll Animation Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: "0px 0px -50px 0px"
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.reveal').forEach(el => {
+                observer.observe(el);
+            });
+
+            // Navbar scroll effect
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 20) {
+                    navbar.classList.add('shadow-md');
+                } else {
+                    navbar.classList.remove('shadow-md');
+                }
+            });
+        });
+    </script>
+

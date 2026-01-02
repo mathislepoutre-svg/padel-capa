@@ -82,9 +82,9 @@ export class AuthService {
   }
 
   private handleAuthSuccess(response: AuthResponse): void {
-    localStorage.setItem(this.TOKEN_KEY, response.token);
-    localStorage.setItem(this.USER_KEY, JSON.stringify(response.user));
-    this.currentUserSignal.set(response.user);
+    localStorage.setItem(this.TOKEN_KEY, response.data.token);
+    localStorage.setItem(this.USER_KEY, JSON.stringify(response.data.user));
+    this.currentUserSignal.set(response.data.user);
     this.isAuthenticatedSignal.set(true);
   }
 
